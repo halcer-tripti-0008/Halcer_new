@@ -4,11 +4,12 @@
  */
 export const CONTACT_PHONE = { label: "+1 (555) 013-2047", href: "tel:+15550132047" };
 export const CONTACT_EMAIL = "hello@halcer.com";
-export const CONTACT_ADDRESS = "Atulya IT Park, Bhawarkua Main Road, Indrapuri Colony, Indore";
+export const CONTACT_ADDRESS = "Atulya IT Park, 618, Bhawarkua Main Rd, Indrapuri Colony, Indore, Madhya Pradesh 452001";
 
-/** Embedded map (no API key needed). Point `q` at the real office address. */
-export const MAP_SRC =
-  "https://maps.google.com/maps?q=Atulya%20IT%20Park%2C%20Bhawarkua%20Main%20Road%2C%20Indrapuri%20Colony%2C%20Indore&z=16&output=embed";
+/** Embedded map (no API key needed): pinned on Atulya IT Park using Google's own listing for the building. */
+const MAP_QUERY =
+  "Atulya IT Park, 618, Bhawarkua Main Rd, next to Crystal IT Park, Khandwa Naka, Indrapuri Colony, Indore, Madhya Pradesh 452001";
+export const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=17&output=embed`;
 
 export const INTERESTS = [
   "AI strategy",

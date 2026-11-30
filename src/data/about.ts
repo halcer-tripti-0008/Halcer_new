@@ -46,10 +46,10 @@ export const SPACE_SLIDES: SpaceSlide[] = [
 ];
 
 export const IDEA_TEXT =
-  "Halcer was founded on a simple idea: that AI should work in production, not just in a demo. We design, build and run the systems behind it, from software and cloud to data and security.";
+  "Halcer was built on the belief that AI delivers true value only when it works beyond the proof of concept. We engineer, deploy, and manage production-ready systems across software, cloud, data, and security, turning innovation into reliable business outcomes.";
 
-/** Words that stay highlighted at all times (compared lower-case, without punctuation). */
-export const IDEA_KEYWORDS = ["ai", "production", "design", "build", "run", "software", "cloud", "data", "security"];
+/** Words that stay highlighted at all times (compared lower-case, without punctuation: "production-ready" → "productionready"). */
+export const IDEA_KEYWORDS = ["ai", "engineer", "deploy", "manage", "productionready", "software", "cloud", "data", "security"];
 
 export interface AboutValue {
   label: string;
