@@ -374,3 +374,79 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones */
+@media (max-width: 620px) {
+  .jb-banner {
+    height: 190px;
+  }
+  .jb-wrap {
+    padding-bottom: 56px;
+  }
+  .jb-logo {
+    width: 76px;
+    height: 76px;
+    margin-top: -38px;
+    border-width: 3px;
+    border-radius: 18px;
+  }
+  .jb-grid {
+    gap: 32px;
+    margin-top: 20px;
+  }
+  .jb-crumb {
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .jb-title {
+    overflow-wrap: anywhere;
+  }
+  .jb-chips {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .jb-chip {
+    padding: 8px 12px;
+  }
+  .jb-chip--btn {
+    min-height: 40px;
+  }
+  .jb-body {
+    margin-top: 24px;
+    padding-top: 22px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  .jb-body h2 {
+    margin-top: 26px;
+  }
+  .jb-form {
+    gap: 14px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+  /* 16px inputs stop iOS from zooming the page when a field is focused */
+  .jb-field input,
+  .jb-field textarea {
+    padding: 13px;
+    font-size: 16px;
+  }
+  .jb-radios label {
+    min-height: 40px;
+    font-size: 15px;
+  }
+  .jb-radios input {
+    width: 20px;
+    height: 20px;
+  }
+  .jb-drop {
+    padding: 22px 14px;
+  }
+  .jb-link {
+    min-height: 32px;
+  }
+  .jb-submit {
+    min-height: 52px;
+  }
+}
