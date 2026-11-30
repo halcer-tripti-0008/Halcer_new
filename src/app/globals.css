@@ -1625,10 +1625,18 @@ a:focus-visible .roll > span {
   /* Equal visual weight: each logo gets the same area (width = s * sqrt(ratio)), but is capped in height
      (tall marks) and in width (very wide wordmarks), so no logo looks bigger or smaller than the rest. */
   .clients__logo {
-    --s: clamp(60px, 10.5vw, 88px);
-    width: min(calc(var(--s) * var(--w)), calc(var(--s) * 0.8 * var(--ar)), 94%);
-    margin-inline: auto;
+    /* Every logo gets the identical box (same width and height); the artwork scales to fit inside it
+       (mask: contain), so nothing is cropped or stretched and the wall reads as an even grid. */
+    --s: clamp(40px, 7.4vw, 56px);
+    --maxh: clamp(46px, 9vw, 64px);
+    width: min(calc(var(--s) * var(--w)), calc(var(--maxh) * var(--ar)), 100%);
     aspect-ratio: var(--ar);
+    margin-inline: auto;
+  }
+  .clients__grid li {
+    display: grid;
+    align-items: center;
+    min-height: clamp(46px, 9vw, 64px);
   }
 }
 
@@ -1636,7 +1644,7 @@ a:focus-visible .roll > span {
   .clients__grid {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 16px;
-    row-gap: 18px;
+    row-gap: 26px;
     width: 100%;
     padding: 0;
   }
@@ -1648,11 +1656,13 @@ a:focus-visible .roll > span {
 
   /* Two logos per row, each centred in its half of the row. */
   .clients__logo {
-    --s: clamp(56px, 16.4vw, 72px);
+    --s: 42px;
+    --maxh: 54px;
   }
   .clients__grid li {
     display: grid;
     align-items: center; /* centre logos of different heights on the row */
+    min-height: 54px;
   }
 }
 
