@@ -704,18 +704,17 @@ a:focus-visible .roll > span {
       backdrop-filter 0.45s var(--ease-soft);
   }
 
+  /* No outer bar (rounded outline / glass / shadow) behind the header on desktop, scrolled or not. */
   .nav[data-scrolled] {
-    border-color: var(--glass-border);
-    background: rgba(12, 12, 14, 0.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 14px 36px -20px rgba(0, 0, 0, 0.7);
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
   }
 
   .nav[data-scrolled][data-shade="light"] {
-    border-color: rgba(10, 10, 10, 0.08);
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 14px 36px -22px rgba(10, 10, 10, 0.35);
+    background: none;
+    box-shadow: none;
   }
 
   /* Light shade: dark logo, light grey menu pill and Contact button (the Insights look) */
