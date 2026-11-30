@@ -78,23 +78,23 @@ export interface IndustryCard {
 
 export const INDUSTRY_CARDS: IndustryCard[] = [
   {
-    title: "BFSI",
-    text: "Agentic AI workflow automation for banks, lenders, fintechs, and asset managers - covering onboarding, KYC, compliance, and operations at scale.",
+    title: "Banking & Financial Services",
+    text: "Platforms that carry strict controls: identity, data lineage, resilience and evidence for reviewers.",
     image: `${IMG}/about/industry-1.jpg`,
   },
   {
-    title: "Multilateral Development Banks",
-    text: "Real-time credit limits monitoring, exposure tracking, risk, treasury, and compliance workflows for multilateral and development finance institutions.",
+    title: "Insurance",
+    text: "Empowering insurance businesses with intelligent technology to streamline operations, manage risk, and deliver seamless customer experiences.",
     image: `${IMG}/about/industry-2.jpg`,
   },
   {
-    title: "Retail & Supply Chain",
-    text: "AI-powered automations for procurement, order-to-cash, inventory, vendor management, and store operations.",
+    title: "Industrial",
+    text: "Plant, fleet and supply-chain systems that have to keep running while they are modernised.",
     image: `${IMG}/about/industry-3.jpg`,
   },
   {
-    title: "Maritime & Logistics",
-    text: "Workflow automation for vessel operations, HSEQ documentation, trade documents, billing, and compliance.",
+    title: "Software & Hi-Tech",
+    text: "Product companies scaling engineering teams, platforms and AI features at the same time.",
     image: `${IMG}/about/industry-4.jpg`,
   },
 ];
