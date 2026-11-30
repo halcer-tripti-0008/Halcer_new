@@ -23,16 +23,18 @@ export function Clients() {
       <ul className="clients__grid">
         {CLIENTS.map((client, n) => (
           <li key={client.file} style={cssVars({ "--n": n })}>
-            <span
-              className="clients__logo"
-              role="img"
-              aria-label={client.name}
-              style={cssVars({
-                "--logo": `url('/assets/logos/${client.file}')`,
-                "--ar": client.ratio,
-                "--w": Math.sqrt(client.ratio).toFixed(3),
-              })}
-            />
+            <a href={client.url} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} website`}>
+              <span
+                className="clients__logo"
+                role="img"
+                aria-label={client.name}
+                style={cssVars({
+                  "--logo": `url('/assets/logos/${client.file}')`,
+                  "--ar": client.ratio,
+                  "--w": Math.sqrt(client.ratio).toFixed(3),
+                })}
+              />
+            </a>
           </li>
         ))}
       </ul>

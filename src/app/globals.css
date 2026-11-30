@@ -1558,6 +1558,12 @@ a:focus-visible .roll > span {
   row-gap: clamp(20px, 3vw, 44px);
 }
 
+.clients__grid li a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
 .clients__grid li {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
