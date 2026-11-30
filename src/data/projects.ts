@@ -1,6 +1,4 @@
 /** Case studies shown in "Our Projects" (home) and on /projects/[slug]. Copy supplied by the Halcer team. */
-const IMG = "/assets/images/projects";
-
 export interface CaseSection {
   heading: string;
   text?: string[];
@@ -14,8 +12,6 @@ export interface CaseStudy {
   title: string;
   tag: string;
   summary: string;
-  image: string;
-  imageAlt: string;
   sections: CaseSection[];
   /** optional step-by-step flow (shown as a diagram) */
   flow?: { heading: string; intro: string; steps: string[] };
@@ -29,8 +25,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Improving LLM response quality through structured prompt evaluation",
     tag: "LLM evaluation",
     summary: "Small wording changes produced different outputs. We built a repeatable workflow that catches failure cases before deployment.",
-    image: `${IMG}/case-1.svg`,
-    imageAlt: "Similar prompts scored for relevance, factual accuracy, instruction adherence and reasoning",
     sections: [
       {
         heading: "Problem",
@@ -83,8 +77,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "AI data quality validation pipeline",
     tag: "Data quality",
     summary: "Duplicates, ambiguous labels and inconsistent formatting were hurting model quality. We cleaned the data before it reached evaluation.",
-    image: `${IMG}/case-2.svg`,
-    imageAlt: "Raw samples with duplicates and conflicts pass validation checks into a clean dataset",
     sections: [
       {
         heading: "Problem",
@@ -113,8 +105,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Prompt engineering for edge cases",
     tag: "Robustness",
     summary: "Models did well on standard prompts but failed on unusual inputs. We stress-tested them against the cases real users bring.",
-    image: `${IMG}/case-3.svg`,
-    imageAlt: "A standard prompt passes while ambiguous, conflicting and multi-step inputs are stress-tested",
     sections: [
       {
         heading: "Problem",
@@ -137,8 +127,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Trace review & failure analysis",
     tag: "Failure analysis",
     summary: "Wrong answers often looked reasonable. We reviewed execution traces to find exactly where the reasoning went off course.",
-    image: `${IMG}/case-4.svg`,
-    imageAlt: "Reasoning trace from question to incorrect answer, with the point where it diverges marked",
     sections: [
       {
         heading: "Problem",
@@ -173,8 +161,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Quality monitoring framework",
     tag: "Review standards",
     summary: "Manual reviews drifted as volume grew. We standardised the criteria so every reviewer scores the same way.",
-    image: `${IMG}/case-5.svg`,
-    imageAlt: "A six-criterion quality rubric that different reviewers score consistently",
     sections: [
       { heading: "Problem", text: ["Manual quality reviews became inconsistent as evaluation volume increased."] },
       { heading: "Goal", text: ["Standardize review criteria."] },
@@ -193,8 +179,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Improving AI reliability through structured testing",
     tag: "Reliability testing",
     summary: "95% on benchmarks can still fail unpredictably in production. We designed tests that uncover the hidden weaknesses.",
-    image: `${IMG}/case-6.svg`,
-    imageAlt: "Scenario test matrix with pass and fail results and a breakdown of failure categories",
     sections: [
       {
         heading: "Problem",

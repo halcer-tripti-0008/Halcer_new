@@ -66,8 +66,11 @@ export function useNavShade(navRef: RefObject<HTMLElement | null>) {
     const update = () => {
       frame = 0;
       nav.toggleAttribute("data-scrolled", scrollY > 8);
-      const box = nav.getBoundingClientRect();
-      const x = innerWidth / 2;
+      // Sample the page right under the logo: on desktop the header has no bar, so the logo sits directly on
+      // the section and must contrast with exactly what is behind it (not with the middle of the screen).
+      const logo = nav.querySelector(".brand");
+      const box = (logo ?? nav).getBoundingClientRect();
+      const x = logo ? box.left + box.width / 2 : innerWidth / 2;
       const y = box.top + box.height / 2;
       const stack = document
         .elementsFromPoint(x, y)

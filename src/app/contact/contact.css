@@ -394,36 +394,6 @@
   }
 }
 
-/* Desktop nav on the light page: dark logo, links and pill. */
-@media (min-width: 901px) {
-  body:has(.contact) .nav .brand,
-  body:has(.contact) .nav .brand span,
-  body:has(.contact) .nav .brand-mark {
-    color: #0a0a0a;
-  }
-  body:has(.contact) .nav-links {
-    background: rgba(10, 10, 10, 0.05);
-    border-color: rgba(10, 10, 10, 0.12);
-  }
-  body:has(.contact) .nav-links a {
-    color: #444;
-  }
-  body:has(.contact) .nav-links a.is-active,
-  body:has(.contact) .nav-links a.is-hover {
-    color: #fff;
-  }
-  body:has(.contact) .nav-links__indicator {
-    background: #0a0a0a;
-  }
-  body:has(.contact) .nav-links.is-hovering .nav-links__indicator {
-    background: #0059b3;
-  }
-  body:has(.contact) .nav-actions .btn--light {
-    border: 1px solid rgba(10, 10, 10, 0.12);
-    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
-  }
-}
-
 .ct-hp {
   position: absolute;
   left: -9999px;

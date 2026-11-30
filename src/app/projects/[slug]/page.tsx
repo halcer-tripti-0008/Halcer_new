@@ -40,7 +40,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <nav className="pj-crumb reveal" aria-label="Breadcrumb" style={cssVars({ "--d": 0 })}>
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/#work">Our Projects</Link>
+            <Link href="/#work">Our Case Studies</Link>
             <span aria-hidden="true">/</span>
             <span>Case study {num}</span>
           </nav>
@@ -53,11 +53,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="pj-summary reveal" style={cssVars({ "--d": 2 })}>
             {c.summary}
           </p>
-
-          <div className="pj-img reveal" style={cssVars({ "--d": 2 })}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={c.image} alt={c.imageAlt} width={1200} height={800} />
-          </div>
 
           <div className="pj-grid">
             <div className="pj-body">
@@ -124,24 +119,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="pj-more__head">
             <h2 id="pj-more-title">More case studies</h2>
             <Link href="/#work" className="pj-more__all">
-              All projects
+              All case studies
             </Link>
           </div>
-          <ul className="work__cases-grid">
+          <ul className="pj-more__grid">
             {others.map((o) => (
-              <li key={o.slug} className="work__case">
-                <Link href={`/projects/${o.slug}`} className="work__case-link">
-                  <span className="work__case-img">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={o.image} alt={o.imageAlt} width={1200} height={800} loading="lazy" decoding="async" />
+              <li key={o.slug}>
+                <Link href={`/projects/${o.slug}`} className="case-tile">
+                  <span className="case-tile__top">
+                    <span className="case-tile__tag">{o.tag}</span>
+                    <span className="case-tile__go">
+                      <Arrow />
+                    </span>
                   </span>
-                  <span className="work__case-tag">
-                    {String(o.n).padStart(2, "0")} · {o.tag}
-                  </span>
-                  <h4>{o.title}</h4>
-                  <p>{o.summary}</p>
-                  <span className="work__case-more">
-                    Read case study <Arrow />
+                  <span className="case-tile__body">
+                    <h3>{o.title}</h3>
+                    <p>{o.summary}</p>
                   </span>
                 </Link>
               </li>
