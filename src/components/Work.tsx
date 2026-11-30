@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { CASE_STUDIES } from "@/data/projects";
 import { useInView } from "@/hooks/useInView";
 import { cssVars } from "@/lib/css";
 
@@ -15,7 +17,7 @@ const CAPABILITIES: { label: string; state: Proximity; weight: number }[] = [
   { label: "Data Security", state: "is-far", weight: 4 },
 ];
 
-/** Project showcase: a bento grid of tiles. */
+/** Project showcase: a bento grid of tiles, then the case studies (each opens /projects/[slug]). */
 export function Work() {
   const [ref, inView] = useInView<HTMLElement>();
 
@@ -140,6 +142,37 @@ export function Work() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Case studies */}
+      <div className="work__cases">
+        <header className="work__cases-head">
+          <h3>Case studies</h3>
+          <p>How we make LLM systems measurable, robust and reliable before they reach production.</p>
+        </header>
+        <ul className="work__cases-grid">
+          {CASE_STUDIES.map((c, i) => (
+            <li key={c.slug} className="work__case" style={cssVars({ "--i": i })}>
+              <Link href={`/projects/${c.slug}`} className="work__case-link">
+                <span className="work__case-img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.image} alt={c.imageAlt} width={1200} height={800} loading="lazy" decoding="async" />
+                </span>
+                <span className="work__case-tag">
+                  {String(c.n).padStart(2, "0")} · {c.tag}
+                </span>
+                <h4>{c.title}</h4>
+                <p>{c.summary}</p>
+                <span className="work__case-more">
+                  Read case study
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
