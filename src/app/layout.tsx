@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Manrope (body), Inter (headings), Bricolage Grotesque (display) */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@600;800&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap"
           rel="stylesheet"
         />
       </head>

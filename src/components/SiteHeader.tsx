@@ -36,7 +36,6 @@ export function SiteHeader({ active }: { active: (typeof NAV_LINKS)[number] | nu
           className="pill brand reveal"
           href="/"
           aria-label="Halcer home"
-          data-magnetic
           style={cssVars({ "--d": 0 })}
         >
           <BrandMark className="brand-mark" />
