@@ -1,0 +1,27 @@
+/**
+ * Cloudflare Workers config for the Halcer site (Next.js via the OpenNext adapter).
+ * Build: `npx opennextjs-cloudflare build` → writes .open-next/ ; Deploy: `npx opennextjs-cloudflare deploy`.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "halcer-new",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  // nodejs_compat: Node APIs (Buffer etc.) used by the API routes; global_fetch_strictly_public: lets the
+  // app fetch public URLs (e.g. the Resend email API).
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Lets the Worker call itself (used by OpenNext for caching / revalidation). Must match "name".
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "halcer-new"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
