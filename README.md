@@ -32,5 +32,5 @@ npm run dev                     # http://localhost:3000, admin panel at /admin
 
 ## Deploying
 
-- **Website:** Cloudflare Workers builds and deploys `frontend/` on every push to `main`. In the Cloudflare dashboard, the Worker's build **root directory must be `frontend`**.
+- **Website:** Cloudflare Workers builds and deploys `frontend/` on every push to `main`. It builds from the repo root: the root `package.json` builds `frontend/`, and the root `wrangler.jsonc` deploys it (keep it in sync with `frontend/wrangler.jsonc`). Setting the Worker's build root directory to `frontend` also works; the root files are then ignored.
 - **Backend:** not deployed yet. It needs a Python host (for example Render or Railway) and MongoDB Atlas; see `backend/README.md`.

@@ -1,0 +1,9 @@
+{
+  "name": "halcer",
+  "private": true,
+  "description": "Repo root. The website is in frontend/ and the content API in backend/. These scripts let Cloudflare build from the repo root.",
+  "scripts": {
+    "build": "npm ci --prefix frontend && npm run build --prefix frontend",
+    "dev": "npm run dev --prefix frontend"
+  }
+}

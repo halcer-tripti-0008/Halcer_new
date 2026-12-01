@@ -11,3 +11,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Root build (Cloudflare) installs nothing here, but keep it clean
+node_modules/
+.wrangler/

@@ -1,0 +1,27 @@
+/**
+ * Cloudflare Workers deploy config, used when Cloudflare builds from the repo root
+ * (build command `npm run build`, deploy command `npx wrangler deploy`).
+ * The website lives in frontend/; this is frontend/wrangler.jsonc with paths pointing into that folder.
+ * KEEP THE TWO FILES IN SYNC. If the Worker's build "Root directory" is set to `frontend`, Cloudflare uses
+ * frontend/wrangler.jsonc instead and this file is ignored.
+ */
+{
+  "$schema": "frontend/node_modules/wrangler/config-schema.json",
+  "name": "halcer-new",
+  "main": "frontend/.open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": "frontend/.open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "halcer-new"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
