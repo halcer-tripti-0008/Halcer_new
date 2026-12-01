@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "nec",
+    "name": "NEC",
+    "file": "nec.svg",
+    "ratio": 3.75,
+    "url": "https://group.nec/global/en/"
+  },
+  {
+    "slug": "statusneo",
+    "name": "StatusNeo",
+    "file": "statusneo.svg",
+    "ratio": 4.283,
+    "url": "https://statusneo.com/"
+  },
+  {
+    "slug": "robosoft-technologies",
+    "name": "Robosoft Technologies",
+    "file": "robosoft.svg",
+    "ratio": 7.626,
+    "url": "https://www.robosoftin.com/"
+  },
+  {
+    "slug": "ab-inbev",
+    "name": "AB InBev",
+    "file": "abinbev.svg",
+    "ratio": 5.308,
+    "url": "https://www.ab-inbev.com/"
+  },
+  {
+    "slug": "turing",
+    "name": "Turing",
+    "file": "turing.svg",
+    "ratio": 6.368,
+    "url": "https://www.turing.com/"
+  },
+  {
+    "slug": "kotak-mutual-fund",
+    "name": "Kotak Mutual Fund",
+    "file": "kotak.svg",
+    "ratio": 2.173,
+    "url": "https://www.kotakmf.com/"
+  },
+  {
+    "slug": "hhm-hotels",
+    "name": "HHM Hotels",
+    "file": "hhm-hotels.webp",
+    "ratio": 0.673,
+    "url": "https://www.hhmhotels.com/"
+  },
+  {
+    "slug": "saviant",
+    "name": "Saviant",
+    "file": "saviant.svg",
+    "ratio": 1.646,
+    "url": "https://www.saviantconsulting.com/"
+  },
+  {
+    "slug": "mcb",
+    "name": "MCB",
+    "file": "logo-9.svg",
+    "ratio": 1.142,
+    "url": "https://mcb.mu/"
+  },
+  {
+    "slug": "growindigo",
+    "name": "GrowIndigo",
+    "file": "growindigo.png",
+    "ratio": 2.239,
+    "url": "https://www.growindigo.co.in/"
+  },
+  {
+    "slug": "nimap-infotech",
+    "name": "Nimap Infotech",
+    "file": "nimap.svg",
+    "ratio": 3.189,
+    "url": "https://nimapinfotech.com/"
+  },
+  {
+    "slug": "kitman-labs",
+    "name": "Kitman Labs",
+    "file": "kitman-labs.svg",
+    "ratio": 8.581,
+    "url": "https://www.kitmanlabs.com/"
+  },
+  {
+    "slug": "taln",
+    "name": "TALN",
+    "file": "taln.png",
+    "ratio": 3.366,
+    "url": "https://taln.cloud/"
+  },
+  {
+    "slug": "dentsu",
+    "name": "Dentsu",
+    "file": "dentsu.png",
+    "ratio": 4.75,
+    "url": "https://www.dentsu.com/"
+  },
+  {
+    "slug": "yodaplus",
+    "name": "Yodaplus",
+    "file": "yodaplus.svg",
+    "ratio": 4.25,
+    "url": "https://yodaplus.com/"
+  },
+  {
+    "slug": "launchlab",
+    "name": "LaunchLab",
+    "file": "launchlab.png",
+    "ratio": 3.926,
+    "url": "https://launchlab.in/"
+  }
+]

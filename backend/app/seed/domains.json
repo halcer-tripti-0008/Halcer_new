@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "ai-genai",
+    "title": "AI & GenAI Engineering",
+    "practice": "ai",
+    "icon": "monitor"
+  },
+  {
+    "slug": "software-platforms",
+    "title": "Software & Platforms",
+    "practice": "platforms",
+    "icon": "layers"
+  },
+  {
+    "slug": "cloud-data-security",
+    "title": "Cloud, Data & Security",
+    "practice": "cloud",
+    "icon": "cloud"
+  },
+  {
+    "slug": "digital-delivery",
+    "title": "Digital Delivery & Product",
+    "practice": "delivery",
+    "icon": "bolt"
+  },
+  {
+    "slug": "mlops-architecture",
+    "title": "MLOps & Architecture",
+    "practice": "ai",
+    "icon": "doc"
+  },
+  {
+    "slug": "cybersecurity-soc",
+    "title": "Cybersecurity & SOC",
+    "practice": "cloud",
+    "icon": "shield"
+  },
+  {
+    "slug": "product-leadership",
+    "title": "High-Tech Product Leadership",
+    "practice": "delivery",
+    "icon": "sliders"
+  },
+  {
+    "slug": "infrastructure-sre",
+    "title": "Infrastructure & SRE",
+    "practice": "platforms",
+    "icon": "server"
+  }
+]

@@ -1,26 +1,13 @@
-# Design reference material (not part of the site)
-Project_section.mp4
-journer.mp4
-hero-background.mp4
-From Klickpin.com*.mp4
-reference-contact.jpg
-# Unused assets
-who-rings.png
+# Design reference material (videos, screenshots): kept locally, not part of the code
+design-references/
 
-# Next.js / Node
-node_modules
-.next
-out
-next-env.d.ts
-*.tsbuildinfo
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
-# Local secrets (API keys): never commit
+# Local secrets anywhere in the repo: never commit
 .env
 .env.*
 !.env.example
-
-# Cloudflare / OpenNext build output and local state
-.open-next
-.wrangler
-.dev.vars
-cloudflare-env.d.ts

@@ -1,0 +1,17 @@
+# Next.js / Node
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# Local secrets (API keys): never commit
+.env
+.env.*
+!.env.example
+
+# Cloudflare / OpenNext build output and local state
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts
