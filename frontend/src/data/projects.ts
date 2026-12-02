@@ -1,6 +1,9 @@
-/** Case studies shown in "Our Projects" (home) and on /projects/[slug]. Copy supplied by the Halcer team. */
-export interface CaseSection {
-  heading: string;
+/** Case studies shown in "Our Case Studies" (home), on /case-studies and on /projects/[slug].
+ *  Copy supplied by the Halcer team. Each page follows the same sections:
+ *  Overview → Challenges → Tailored transformation → Transformative solutions → Ongoing partnership → Technology stack. */
+
+/** A section body: paragraphs, then bullet points, then paragraphs after the bullets (all optional). */
+export interface CaseBlock {
   text?: string[];
   list?: string[];
   after?: string[];
@@ -12,92 +15,96 @@ export interface CaseStudy {
   title: string;
   tag: string;
   summary: string;
-  sections: CaseSection[];
-  /** optional step-by-step flow (shown as a diagram) */
+  /** Picture of the project (a website screen works best: the same thin border on every side, no big empty margins).
+   *  Shown in a 16:10 frame, scaled to fit, never cropped. */
+  image: string;
+  /** Frame colour around the picture (the picture's own border colour), e.g. "#0a0a0a". */
+  bg: string;
+  overview: string[];
+  challenges: CaseBlock;
+  transformation: CaseBlock;
+  solutions: CaseBlock;
+  /** optional step-by-step flow (shown as a diagram after the solutions) */
   flow?: { heading: string; intro: string; steps: string[] };
-  result: { heading: string; text: string };
+  partnership: string[];
+  /** technologies used, shown as tiles under "Technology stack" (none yet: add them in the admin panel) */
+  stack: string[];
+  /** project facts beside the stack, e.g. { label: "Geolocation", value: "UK" } */
+  facts: { label: string; value: string }[];
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
-  {
-    slug: "llm-prompt-evaluation",
-    n: 2,
-    title: "Improving LLM response quality through structured prompt evaluation",
-    tag: "LLM evaluation",
-    summary: "Small wording changes produced different outputs. We built a repeatable workflow that catches failure cases before deployment.",
-    sections: [
-      {
-        heading: "Problem",
-        text: [
-          "The LLM produced inconsistent responses across similar prompts. Small wording changes caused different outputs, reducing reliability for production AI systems.",
-        ],
-      },
-      {
-        heading: "Objective",
-        text: ["Create a repeatable evaluation workflow that measures prompt quality and identifies failure cases before deployment."],
-      },
-      {
-        heading: "Our contribution",
-        list: [
-          "Designed prompt evaluation datasets",
-          "Categorized prompts by domain and complexity",
-          "Reviewed model traces",
-          "Identified hallucinations",
-          "Validated reasoning consistency",
-          "Created structured feedback for prompt improvements",
-        ],
-      },
-      {
-        heading: "Technical approach",
-        text: ["Instead of manually checking random outputs, we:"],
-        list: [
-          "grouped prompts into categories",
-          "evaluated response relevance",
-          "measured factual correctness",
-          "checked instruction adherence",
-          "monitored reasoning traces",
-          "documented recurring failure patterns",
-        ],
-      },
-      {
-        heading: "Challenges",
-        text: ["Some prompts produced:"],
-        list: ["partially correct answers", "incomplete reasoning", "contradictory outputs", "unstable formatting"],
-        after: ["The difficult part wasn't finding bad answers — it was identifying the systematic patterns behind them."],
-      },
-    ],
-    result: {
-      heading: "Result",
-      text: "The evaluation framework helped identify recurring failure modes and provided structured feedback that improved prompt consistency and overall model reliability.",
-    },
-  },
   {
     slug: "ai-data-quality-pipeline",
     n: 1,
     title: "AI data quality validation pipeline",
     tag: "Data quality",
     summary: "Duplicates, ambiguous labels and inconsistent formatting were hurting model quality. We cleaned the data before it reached evaluation.",
-    sections: [
-      {
-        heading: "Problem",
-        text: [
-          "Large language models are extremely sensitive to poor training and evaluation data.",
-          "Duplicate samples, ambiguous labels, and inconsistent formatting significantly affected downstream quality.",
-        ],
-      },
-      { heading: "Objective", text: ["Improve dataset quality before it entered model evaluation."] },
-      {
-        heading: "Our role",
-        list: ["Data validation", "Quality review", "Outlier detection", "Duplicate identification", "Label consistency verification"],
-      },
-      {
-        heading: "Approach",
-        text: ["Built validation checklists covering:"],
-        list: ["missing fields", "conflicting annotations", "formatting issues", "prompt ambiguity", "response completeness"],
-        after: ["Introduced structured review guidelines to improve consistency across evaluators."],
-      },
+    image: "/assets/images/projects/cases/llm-evaluation.jpg",
+    bg: "#0b1320",
+    overview: [
+      "Large language models are extremely sensitive to poor training and evaluation data.",
+      "The objective was to improve dataset quality before it entered model evaluation.",
     ],
-    result: { heading: "Result", text: "Reduced noisy evaluation data and increased confidence in benchmark quality." },
+    challenges: {
+      text: ["Three kinds of problems significantly affected downstream quality:"],
+      list: ["duplicate samples", "ambiguous labels", "inconsistent formatting"],
+    },
+    transformation: {
+      text: ["We built validation checklists covering:"],
+      list: ["missing fields", "conflicting annotations", "formatting issues", "prompt ambiguity", "response completeness"],
+      after: ["We introduced structured review guidelines to improve consistency across evaluators."],
+    },
+    solutions: {
+      list: ["Data validation", "Quality review", "Outlier detection", "Duplicate identification", "Label consistency verification"],
+    },
+    partnership: ["Reduced noisy evaluation data and increased confidence in benchmark quality."],
+    stack: [],
+    facts: [],
+  },
+  {
+    slug: "llm-prompt-evaluation",
+    n: 2,
+    title: "Improving LLM response quality through structured prompt evaluation",
+    tag: "LLM evaluation",
+    summary: "Small wording changes produced different outputs. We built a repeatable workflow that catches failure cases before deployment.",
+    image: "/assets/images/projects/cases/prompt-evaluation.jpg",
+    bg: "#2a1409",
+    overview: [
+      "The LLM produced inconsistent responses across similar prompts. Small wording changes caused different outputs, reducing reliability for production AI systems.",
+      "The objective was to create a repeatable evaluation workflow that measures prompt quality and identifies failure cases before deployment.",
+    ],
+    challenges: {
+      text: ["Some prompts produced:"],
+      list: ["partially correct answers", "incomplete reasoning", "contradictory outputs", "unstable formatting"],
+      after: ["The difficult part wasn't finding bad answers — it was identifying the systematic patterns behind them."],
+    },
+    transformation: {
+      text: ["Instead of manually checking random outputs, we:"],
+      list: [
+        "grouped prompts into categories",
+        "evaluated response relevance",
+        "measured factual correctness",
+        "checked instruction adherence",
+        "monitored reasoning traces",
+        "documented recurring failure patterns",
+      ],
+    },
+    solutions: {
+      list: [
+        "Designed prompt evaluation datasets",
+        "Categorized prompts by domain and complexity",
+        "Reviewed model traces",
+        "Identified hallucinations",
+        "Validated reasoning consistency",
+        "Created structured feedback for prompt improvements",
+      ],
+    },
+    partnership: [
+      "The evaluation framework helped identify recurring failure modes and provided structured feedback that improved prompt consistency and overall model reliability.",
+    ],
+    stack: [],
+    facts: [],
   },
   {
     slug: "prompt-engineering-edge-cases",
@@ -105,21 +112,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Prompt engineering for edge cases",
     tag: "Robustness",
     summary: "Models did well on standard prompts but failed on unusual inputs. We stress-tested them against the cases real users bring.",
-    sections: [
-      {
-        heading: "Problem",
-        text: ["Models performed well on standard prompts but failed on uncommon user inputs, for example:"],
-        list: ["ambiguous questions", "incomplete instructions", "conflicting requests", "multi-step reasoning", "long context windows"],
-      },
-      { heading: "Objective", text: ["Stress-test model robustness."] },
-      {
-        heading: "Solution",
-        text: ["Created evaluation prompts covering:"],
-        list: ["chain-of-thought style reasoning", "contextual ambiguity", "instruction conflicts", "factual verification", "multi-hop reasoning"],
-        after: ["Documented where the model failed and recommended prompt refinements."],
-      },
+    image: "/assets/images/projects/cases/data-quality.jpg",
+    bg: "#040410",
+    overview: [
+      "Models performed well on standard prompts but failed on uncommon user inputs.",
+      "The objective was to stress-test model robustness.",
     ],
-    result: { heading: "Impact", text: "Improved model robustness across diverse real-world user interactions." },
+    challenges: {
+      text: ["The failures came from inputs such as:"],
+      list: ["ambiguous questions", "incomplete instructions", "conflicting requests", "multi-step reasoning", "long context windows"],
+    },
+    transformation: {
+      text: ["We created evaluation prompts covering:"],
+      list: ["chain-of-thought style reasoning", "contextual ambiguity", "instruction conflicts", "factual verification", "multi-hop reasoning"],
+    },
+    solutions: {
+      text: ["We documented where the model failed and recommended prompt refinements."],
+    },
+    partnership: ["Improved model robustness across diverse real-world user interactions."],
+    stack: [],
+    facts: [],
   },
   {
     slug: "trace-review-failure-analysis",
@@ -127,33 +139,36 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Trace review & failure analysis",
     tag: "Failure analysis",
     summary: "Wrong answers often looked reasonable. We reviewed execution traces to find exactly where the reasoning went off course.",
-    sections: [
-      {
-        heading: "Problem",
-        text: [
-          "Incorrect outputs often appeared reasonable on the surface.",
-          "The real issue lay in the reasoning process rather than the final answer.",
-        ],
-      },
-      { heading: "Objective", text: ["Review execution traces to identify where reasoning diverged."] },
-      {
-        heading: "Process",
-        text: ["For each trace, we:"],
-        list: [
-          "reviewed intermediate reasoning",
-          "checked tool usage",
-          "verified retrieved context",
-          "identified hallucinations",
-          "flagged unsupported assumptions",
-        ],
-      },
+    image: "/assets/images/projects/cases/trace-review.jpg",
+    bg: "#151881",
+    overview: [
+      "Incorrect outputs often appeared reasonable on the surface.",
+      "The objective was to review execution traces to identify where reasoning diverged.",
     ],
+    challenges: {
+      text: ["The real issue lay in the reasoning process rather than the final answer, so checking the final answer alone was not enough."],
+    },
+    transformation: {
+      text: ["For each trace, we:"],
+      list: [
+        "reviewed intermediate reasoning",
+        "checked tool usage",
+        "verified retrieved context",
+        "identified hallucinations",
+        "flagged unsupported assumptions",
+      ],
+    },
+    solutions: {
+      text: ["Instead of merely marking an answer as incorrect, we traced how it happened, step by step."],
+    },
     flow: {
       heading: "Example",
-      intro: "Instead of merely marking an answer as incorrect, we traced how it happened:",
+      intro: "What we observed in one trace:",
       steps: ["Question", "Retrieved irrelevant context", "Model assumed missing facts", "Hallucinated response", "Incorrect final answer"],
     },
-    result: { heading: "Result", text: "Provided actionable feedback to improve retrieval, prompting, and evaluation workflows." },
+    partnership: ["Provided actionable feedback to improve retrieval, prompting, and evaluation workflows."],
+    stack: [],
+    facts: [],
   },
   {
     slug: "quality-monitoring-framework",
@@ -161,17 +176,25 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Quality monitoring framework",
     tag: "Review standards",
     summary: "Manual reviews drifted as volume grew. We standardised the criteria so every reviewer scores the same way.",
-    sections: [
-      { heading: "Problem", text: ["Manual quality reviews became inconsistent as evaluation volume increased."] },
-      { heading: "Goal", text: ["Standardize review criteria."] },
-      {
-        heading: "Solution",
-        text: ["Developed review guidelines based on:"],
-        list: ["correctness", "completeness", "instruction following", "reasoning quality", "safety", "consistency"],
-        after: ["Created repeatable scoring methodologies that different reviewers could apply consistently."],
-      },
+    image: "/assets/images/projects/cases/quality-monitoring.jpg",
+    bg: "#ffffff",
+    overview: [
+      "Manual quality reviews became inconsistent as evaluation volume increased.",
+      "The goal was to standardize review criteria.",
     ],
-    result: { heading: "Outcome", text: "Improved evaluation consistency and reduced reviewer subjectivity." },
+    challenges: {
+      text: ["As volume grew, results depended on who did the review, which made scores hard to compare."],
+    },
+    transformation: {
+      text: ["We developed review guidelines based on:"],
+      list: ["correctness", "completeness", "instruction following", "reasoning quality", "safety", "consistency"],
+    },
+    solutions: {
+      text: ["We created repeatable scoring methodologies that different reviewers could apply consistently."],
+    },
+    partnership: ["Improved evaluation consistency and reduced reviewer subjectivity."],
+    stack: [],
+    facts: [],
   },
   {
     slug: "ai-reliability-structured-testing",
@@ -179,35 +202,34 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Improving AI reliability through structured testing",
     tag: "Reliability testing",
     summary: "95% on benchmarks can still fail unpredictably in production. We designed tests that uncover the hidden weaknesses.",
-    sections: [
-      {
-        heading: "Problem",
-        text: ["An LLM that achieves 95% accuracy on benchmarks can still fail unpredictably in production."],
-      },
-      { heading: "Objective", text: ["Design testing strategies that uncover hidden weaknesses."] },
-      {
-        heading: "Approach",
-        text: ["Tested across scenarios including:"],
-        list: [
-          "adversarial prompts",
-          "long-context reasoning",
-          "contradictory instructions",
-          "factual questions",
-          "conversational follow-ups",
-          "multilingual inputs",
-          "edge cases",
-        ],
-      },
-      {
-        heading: "Failure categories",
-        text: ["Grouped failures into categories such as:"],
-        list: ["hallucination", "instruction-following errors", "reasoning breakdowns", "formatting inconsistencies", "retrieval failures"],
-      },
+    image: "/assets/images/projects/cases/reliability-testing.jpg",
+    bg: "#2f2f6b",
+    overview: [
+      "An LLM that achieves 95% accuracy on benchmarks can still fail unpredictably in production.",
+      "The objective was to design testing strategies that uncover hidden weaknesses.",
     ],
-    result: {
-      heading: "Impact",
-      text: "Produced actionable reports that enabled iterative improvements to prompts and evaluation methodologies.",
+    challenges: {
+      text: ["Failures fell into categories such as:"],
+      list: ["hallucination", "instruction-following errors", "reasoning breakdowns", "formatting inconsistencies", "retrieval failures"],
     },
+    transformation: {
+      text: ["We tested across scenarios including:"],
+      list: [
+        "adversarial prompts",
+        "long-context reasoning",
+        "contradictory instructions",
+        "factual questions",
+        "conversational follow-ups",
+        "multilingual inputs",
+        "edge cases",
+      ],
+    },
+    solutions: {
+      text: ["We grouped every failure into one of these categories, so recurring weaknesses became visible and could be fixed category by category."],
+    },
+    partnership: ["Produced actionable reports that enabled iterative improvements to prompts and evaluation methodologies."],
+    stack: [],
+    facts: [],
   },
 ];
 

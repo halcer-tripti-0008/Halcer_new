@@ -2,6 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 import { prefersReducedMotion } from "@/lib/css";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 
 const MOBILE = "(max-width: 700px)";
 
@@ -106,7 +107,7 @@ export function useWhyCarousel(
       const want = Math.min(max, Math.max(0, card.offsetLeft - pad));
       const travel = section.offsetHeight - innerHeight;
       const top = section.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top + (want / max) * travel, behavior: "smooth" });
+      smoothScrollTo(top + (want / max) * travel);
     };
 
     const onResize = () => {

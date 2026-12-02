@@ -5,14 +5,14 @@ import { PageEffects } from "@/components/PageEffects";
 import { SiteHeader } from "@/components/SiteHeader";
 import type { LegalDoc } from "@/data/legal";
 import { cssVars } from "@/lib/css";
-import "../app/projects/[slug]/project.css";
+import "./legal.css";
 
 /** A legal reading page (Terms, Privacy ...): header, breadcrumb, title block, then numbered sections. */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <>
       <SiteHeader active={null} />
-      <main className="pj">
+      <main className="pj pj--legal">
         <article className="pj-wrap pj-wrap--legal">
           <nav
             className="pj-crumb reveal"

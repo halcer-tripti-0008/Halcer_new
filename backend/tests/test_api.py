@@ -116,10 +116,12 @@ def test_articles_list_has_no_body_and_detail_does(client):
 def test_case_studies(client):
     tiles = client.get("/api/case-studies").json()
     assert [t["n"] for t in tiles] == [1, 2, 3, 4, 5, 6]
-    assert "result" not in tiles[0]
+    assert not {"overview", "challenges", "solutions", "partnership", "stack", "facts"} & set(tiles[0])
+    assert tiles[0]["image"].startswith("/assets/") and tiles[0]["bg"].startswith("#")  # tiles carry their picture
     case = client.get("/api/case-studies/trace-review-failure-analysis").json()
-    assert case["flow"]["steps"] and case["result"]["text"]
-    assert case["sections"][0]["heading"]
+    assert case["overview"] and case["challenges"]["text"] and case["transformation"]["list"]
+    assert case["flow"]["steps"] and case["partnership"]
+    assert case["stack"] == [] and case["facts"] == []
     assert client.get("/api/case-studies/nope").status_code == 404
 
 
@@ -224,3 +226,16 @@ def test_svg_logo_is_served_with_a_script_blocking_policy(client, admin_headers)
     # other images don't need it
     png = client.post("/api/admin/media", files={"file": ("a.png", PNG, "image/png")}, headers=admin_headers).json()["url"]
     assert "content-security-policy" not in client.get(f"/api{png}").headers
+
+
+def test_case_study_picture_and_frame_colour(client, admin_headers):
+    base = {"n": 7, "title": "New project", "image": "/media/abc.jpg", "bg": "#FFFFFF"}
+    r = client.put("/api/admin/case-studies/new-project", json=base, headers=admin_headers)
+    assert r.status_code == 200
+    got = client.get("/api/case-studies/new-project").json()
+    assert got["image"] == "/media/abc.jpg" and got["bg"] == "#ffffff"
+    assert "new-project" in [c["slug"] for c in client.get("/api/case-studies").json()]  # listed on the site
+
+    for bad in ({"bg": "red"}, {"image": "javascript:alert(1)"}, {"image": "//evil.example/x.jpg"}):
+        r = client.put("/api/admin/case-studies/new-project", json={**base, **bad}, headers=admin_headers)
+        assert r.status_code == 400, bad

@@ -11,7 +11,7 @@ import { CASE_STUDIES, getCaseStudy as getBuiltInCaseStudy, type CaseStudy } fro
 /** Article card (the list endpoint leaves out the body). */
 export type ArticleCardData = Omit<Article, "intro" | "sections" | "closing">;
 /** Case study tile (the list endpoint leaves out the body). */
-export type CaseStudyCard = Pick<CaseStudy, "slug" | "n" | "title" | "tag" | "summary">;
+export type CaseStudyCard = Pick<CaseStudy, "slug" | "n" | "title" | "tag" | "summary" | "image" | "bg">;
 
 /** Role as the API returns it: the card fields plus the job page details. */
 interface ApiRole extends Role {

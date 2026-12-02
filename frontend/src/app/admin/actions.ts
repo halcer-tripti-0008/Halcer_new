@@ -46,6 +46,7 @@ function changed() {
 
 /** Turn the backend's validation messages into plain ones for the team. */
 function friendly(message: string): string {
+  if (/^Value error, /.test(message)) return message.replace(/^Value error, /, "") + ".";
   if (/at least 1 character|Field required|valid string/i.test(message)) return "Required.";
   if (/valid number|valid integer|parse/i.test(message)) return "Enter a number.";
   if (/greater than or equal to 1/i.test(message)) return "Must be 1 or more.";

@@ -21,6 +21,8 @@ Two terminals:
 cd backend
 .venv\Scripts\activate          # first time: python -m venv .venv && pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000
+#    If Windows blocks it ("Application Control policy has blocked this file"), use Docker instead:
+#    docker compose up --build api
 
 # 2. Website
 cd frontend

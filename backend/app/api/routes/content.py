@@ -15,7 +15,8 @@ NOT_FOUND = {404: {"model": ErrorResponse}}
 
 # Card lists leave out the long body fields.
 ARTICLE_CARD = {"intro": 0, "sections": 0, "closing": 0}
-CASE_CARD = {"sections": 0, "flow": 0, "result": 0}
+# The list endpoint leaves out the page body (and the fields of the old layout, in case a database still has them).
+CASE_CARD = {f: 0 for f in ("overview", "challenges", "transformation", "solutions", "flow", "partnership", "stack", "facts", "sections", "result")}
 
 
 @router.get("/clients", response_model=list[ClientOut], tags=["clients"], summary="Client logos, in display order")

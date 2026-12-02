@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SERVICES } from "@/data/services";
 import { cssVars } from "@/lib/css";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 
 /** Sticky tab bar + stacked service cards. The active tab follows the scroll; a tab click scrolls to its card. */
 export function ServiceStack() {
@@ -48,7 +49,7 @@ export function ServiceStack() {
   const go = useCallback((i: number) => {
     const c = cards.current[i];
     if (!c) return;
-    scrollTo({ top: c.getBoundingClientRect().top + scrollY - offset(), behavior: "smooth" });
+    smoothScrollTo(c.getBoundingClientRect().top + scrollY - offset());
   }, []);
 
   return (
