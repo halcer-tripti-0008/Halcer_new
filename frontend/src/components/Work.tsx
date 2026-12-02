@@ -4,15 +4,17 @@ import Link from "next/link";
 import { useInView } from "@/hooks/useInView";
 import type { CaseStudyCard } from "@/lib/content";
 import { cssVars } from "@/lib/css";
+import { CASE_STUDY_IMAGES } from "@/data/projectImages";
 
-/** Bento slot for each case study (in display order) and its entrance order. The bento has six slots. */
-const TILES: { area: string; i: number; photo?: string }[] = [
-  { area: "photo", i: 2, photo: "/assets/images/projects/prompt-evaluation.jpg" },
-  { area: "mark", i: 0, photo: "/assets/images/projects/llm-evaluation.jpg" },
-  { area: "card", i: 1, photo: "/assets/images/projects/data-quality.jpg" },
-  { area: "list", i: 3, photo: "/assets/images/projects/trace-review.jpg" },
-  { area: "brand", i: 4, photo: "/assets/images/projects/quality-monitoring.jpg" },
-  { area: "font", i: 5, photo: "/assets/images/projects/reliability-testing.jpg" },
+/** Bento slot for each case study, in case study number order (reading order: top-left, top-right, then down),
+ *  and its entrance order. The bento has six slots. The photo comes from CASE_STUDY_IMAGES by slug. */
+const TILES: { area: string; i: number }[] = [
+  { area: "mark", i: 0 },
+  { area: "photo", i: 2 },
+  { area: "card", i: 1 },
+  { area: "list", i: 3 },
+  { area: "brand", i: 4 },
+  { area: "font", i: 5 },
 ];
 
 const Arrow = () => (
@@ -46,9 +48,9 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
                 className={`work__tile work__tile--${t.area} case-tile`}
                 style={cssVars({ "--i": t.i })}
               >
-                {t.photo && (
+                {CASE_STUDY_IMAGES[c.slug] && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className="case-tile__bg work__fade" src={t.photo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  <img className="case-tile__bg work__fade" src={CASE_STUDY_IMAGES[c.slug].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 )}
                 <span className="case-tile__top work__fade">
                   <span className="case-tile__tag">{c.tag}</span>
@@ -65,6 +67,11 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
           })}
         </div>
       </div>
+
+      <Link href="/projects" className="work__more">
+        <span>More case studies</span>
+        <Arrow />
+      </Link>
     </section>
   );
 }

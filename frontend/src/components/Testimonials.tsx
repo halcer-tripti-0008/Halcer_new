@@ -11,7 +11,7 @@ import { useJourneyCover } from "@/hooks/useJourneyCover";
  * PLACEHOLDER CONTENT: see data/testimonials.ts.
  */
 export function Testimonials() {
-  const [ref, inView] = useInView<HTMLElement>();
+  const [ref, inView] = useInView<HTMLElement>(true); // heading entrance plays once
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardsRef = useRef<HTMLOListElement>(null);
   useJourneyStack(cardsRef);

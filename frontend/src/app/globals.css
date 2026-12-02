@@ -686,22 +686,35 @@ a:focus-visible .roll > span {
   }
 }
 
-/* Desktop: the header stays at the top while scrolling. Transparent at the very top of the page (as
-   designed); once the page moves it sits on a rounded glass bar. useNavShade sets data-scrolled, and
-   data-shade="light" over light sections so the bar, logo and menu turn light with dark text. */
+/* Desktop: only the menu pill (Home / About / Services ...) stays at the top while scrolling. The logo and the
+   Contact us button sit in the header at the top of the page and scroll away with it. useNavShade sets
+   data-scrolled, and data-shade="light" over light sections so the logo, menu and button turn light with dark text. */
 @media (min-width: 901px) {
   .nav {
-    position: fixed;
+    position: absolute;
     z-index: 100;
     top: clamp(6px, 1.3vw, 22px);
     padding: 8px;
     border: 1px solid transparent;
     border-radius: 999px;
-    transition:
-      background-color 0.45s var(--ease-soft),
-      border-color 0.45s var(--ease-soft),
-      box-shadow 0.45s var(--ease-soft),
-      backdrop-filter 0.45s var(--ease-soft);
+  }
+
+  .nav .brand {
+    grid-column: 1;
+  }
+  .nav .nav-actions {
+    grid-column: 3;
+  }
+
+  /* The menu pill is pinned to the window, centred, while the rest of the header scrolls. */
+  .nav .nav-links {
+    position: fixed;
+    z-index: 100;
+    top: calc(clamp(6px, 1.3vw, 22px) + 8px);
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin-inline: auto;
   }
 
   /* No outer bar (rounded outline / glass / shadow) behind the header on desktop, scrolled or not. */
@@ -1719,6 +1732,40 @@ a:focus-visible .roll > span {
   color: var(--work-ink);
 }
 
+/* "More case studies" button under the grid: opens /projects, which lists every case study. */
+.work__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(22px, 3.4vh, 40px);
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s var(--ease-soft), transform 0.3s var(--ease-soft);
+}
+.work__more svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease-soft);
+}
+.work__more:hover,
+.work__more:focus-visible {
+  background: var(--work-blue);
+}
+.work__more:hover svg,
+.work__more:focus-visible svg {
+  transform: translateX(4px);
+}
+
 /* Heading: same pattern as "Who we are ?" / "Trusted by remarkable global brands":
    solid first line, outlined second line, blue arrow button. */
 .work__title {
@@ -2014,8 +2061,8 @@ a:focus-visible .roll > span {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
     grid-template-areas:
-      "photo photo"
-      "mark  card"
+      "mark  mark"
+      "photo card"
       "list  card"
       "brand font";
     gap: 14px;
@@ -2041,7 +2088,7 @@ a:focus-visible .roll > span {
 @media (max-width: 620px) {
   .work__grid {
     grid-template-columns: 1fr;
-    grid-template-areas: "photo" "mark" "card" "list" "brand" "font";
+    grid-template-areas: "mark" "photo" "card" "list" "brand" "font";
     gap: 12px;
   }
 
@@ -2560,7 +2607,7 @@ a:focus-visible .roll > span {
 .why__text {
   max-width: 17em;
   margin: 0;
-  font-size: clamp(15px, calc(12.5 / 559 * 100cqw), 29px);
+  font-size: clamp(14px, calc(11.5 / 559 * 100cqw), 27px);
   line-height: 1.22;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -2568,7 +2615,7 @@ a:focus-visible .roll > span {
 
 .why__card--wide .why__text {
   max-width: 26em;
-  font-size: clamp(14px, calc(11.5 / 559 * 100cqw), 26px);
+  font-size: clamp(13px, calc(10.5 / 559 * 100cqw), 24px);
 }
 
 /* Photo: only revealed on the expanded card (desktop). */
@@ -2635,6 +2682,14 @@ a:focus-visible .roll > span {
 
   .why__card.is-active .why__body {
     margin-right: 41%;
+  }
+
+  /* The expanded card gives its text only about half the width, so set it smaller to keep every line inside the card. */
+  .why__card.is-active .why__text,
+  .why__card--wide.is-active .why__text {
+    max-width: none;
+    font-size: clamp(11px, calc(9.2 / 559 * 100cqw), 21px);
+    line-height: 1.2;
   }
 
   .why__go {

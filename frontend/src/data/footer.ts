@@ -9,7 +9,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: ["Homepage", "Overview", "Case Studies"],
   },
   { title: "Company", links: ["About us", "Services", "Insights", "Career", "Articles"] },
-  { title: "Legal", links: ["Terms of service", "Privacy policy", "Cookies", "Changelog"] },
+  { title: "Legal", links: ["Terms of use", "Privacy policy", "Cookies"] },
 ];
 
 /** Footer links that go somewhere; every other footer link is still a placeholder ("#"). */
@@ -22,6 +22,9 @@ export const FOOTER_HREFS: Record<string, string> = {
   Career: "/careers",
   Articles: "/insights#recent", // the "Recent articles" section on the Insights page
   "Case Studies": "/#work", // the "Our Case Studies" section on the home page
+  "Terms of use": "/terms",
+  "Privacy policy": "/privacy",
+  Cookies: "/cookies",
 };
 
 export const NAV_LINKS = ["Home", "About", "Services", "Insights", "Careers"] as const;

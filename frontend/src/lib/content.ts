@@ -61,7 +61,8 @@ export async function getArticle(slug: string): Promise<Article | null> {
 }
 
 export async function getCaseStudies(): Promise<CaseStudyCard[]> {
-  return (await apiGet<CaseStudyCard[]>("/case-studies")) ?? CASE_STUDIES;
+  const all = (await apiGet<CaseStudyCard[]>("/case-studies")) ?? CASE_STUDIES;
+  return [...all].sort((a, b) => a.n - b.n); // always in case study number order
 }
 
 export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {

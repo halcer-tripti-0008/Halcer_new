@@ -66,11 +66,14 @@ export function useNavShade(navRef: RefObject<HTMLElement | null>) {
     const update = () => {
       frame = 0;
       nav.toggleAttribute("data-scrolled", scrollY > 8);
-      // Sample the page right under the logo: on desktop the header has no bar, so the logo sits directly on
-      // the section and must contrast with exactly what is behind it (not with the middle of the screen).
-      const logo = nav.querySelector(".brand");
-      const box = (logo ?? nav).getBoundingClientRect();
-      const x = logo ? box.left + box.width / 2 : innerWidth / 2;
+      // Sample the page right under the menu pill, the part of the header that stays on screen (on phones the
+      // whole bar stays, and it has no pill, so the logo is used instead). It must contrast with exactly
+      // what is behind it, not with the middle of the screen.
+      const pill = nav.querySelector(".nav-links");
+      const pillBox = pill?.getBoundingClientRect();
+      const target = pillBox && pillBox.width > 0 ? pill : nav.querySelector(".brand");
+      const box = (target ?? nav).getBoundingClientRect();
+      const x = target ? box.left + box.width / 2 : innerWidth / 2;
       const y = box.top + box.height / 2;
       const stack = document
         .elementsFromPoint(x, y)

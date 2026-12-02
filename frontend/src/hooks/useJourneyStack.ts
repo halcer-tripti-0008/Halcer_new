@@ -27,7 +27,8 @@ function stackAmount(t: number): number {
   return 1 - easeInOut(Math.min(1, (t - grid - gather - stack) / spread));
 }
 
-/** Testimonial cards loop between an organised grid and an overlapping, swaying stack (wide screens only). */
+/** Testimonial cards play ONE cycle (grid, gather into an overlapping stack, spread back) the first time the section
+ *  scrolls into view, then rest as the organised grid. Wide screens only. */
 export function useJourneyStack(cardsRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const container = cardsRef.current;
@@ -38,6 +39,7 @@ export function useJourneyStack(cardsRef: RefObject<HTMLElement | null>) {
     const wide = matchMedia("(min-width: 1001px)");
     let visible = false;
     let running = false;
+    let done = false; // the single cycle has played
     let time = 0;
     let last = 0;
     let frame = 0;
@@ -52,6 +54,12 @@ export function useJourneyStack(cardsRef: RefObject<HTMLElement | null>) {
       }
       time += Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
+      if (time >= CYCLE + 0.15) {
+        done = true;
+        running = false;
+        reset();
+        return;
+      }
       const w = cards[0].offsetWidth;
       const gap = parseFloat(getComputedStyle(container).columnGap) || 0;
       cards.forEach((card, k) => {
@@ -73,19 +81,20 @@ export function useJourneyStack(cardsRef: RefObject<HTMLElement | null>) {
     };
 
     const start = () => {
-      if (running || !visible || !wide.matches) return;
+      if (done || running || !visible || !wide.matches) return;
       running = true;
       last = performance.now();
       frame = requestAnimationFrame(tick);
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) {
-        time = 0; // every visit starts from the organised grid
-        start();
-      }
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Start once a good part of the cards is on screen, and only the first time.
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+        if (visible && !done) start();
+      },
+      { threshold: [0, 0.3] },
+    );
     observer.observe(container);
 
     const onWide = () => (wide.matches ? start() : reset());

@@ -21,7 +21,7 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "llm-prompt-evaluation",
-    n: 1,
+    n: 2,
     title: "Improving LLM response quality through structured prompt evaluation",
     tag: "LLM evaluation",
     summary: "Small wording changes produced different outputs. We built a repeatable workflow that catches failure cases before deployment.",
@@ -73,7 +73,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "ai-data-quality-pipeline",
-    n: 2,
+    n: 1,
     title: "AI data quality validation pipeline",
     tag: "Data quality",
     summary: "Duplicates, ambiguous labels and inconsistent formatting were hurting model quality. We cleaned the data before it reached evaluation.",
