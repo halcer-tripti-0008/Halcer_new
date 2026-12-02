@@ -66,9 +66,6 @@ export default async function CaseStudiesPage() {
             </Mask>
             <Mask d={2}>{h.title[1]}</Mask>
           </h1>
-          <p className="cs-hero__meta">
-            {h.meta} · {pad(cases.length)} case studies
-          </p>
           <div className="cs-hero__aside">
             <p className="cs-hero__aside-title">{h.aside.title}</p>
             <p>{h.aside.text}</p>

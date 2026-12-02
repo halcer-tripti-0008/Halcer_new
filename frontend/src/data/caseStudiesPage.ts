@@ -5,7 +5,6 @@ export const CS_HERO = {
   title: ["Case", "Studies"],
   video: "/assets/video/case-studies-hero.mp4",
   poster: "/assets/images/projects/case-studies-hero-poster.jpg", // first frame, shown while the video loads
-  meta: "Selected work",
   aside: {
     title: "Evidence, not demos.",
     text: "How we make AI systems measurable, reliable and ready for production.",

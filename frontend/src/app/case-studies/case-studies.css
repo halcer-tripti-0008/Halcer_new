@@ -263,7 +263,6 @@
   letter-spacing: 0;
   vertical-align: 0.6em;
 }
-.cs-hero__meta,
 .cs-hero__aside {
   position: absolute;
   bottom: clamp(36px, 6vh, 64px);
@@ -275,12 +274,6 @@
   transition:
     opacity 1s var(--ease-soft) 1.75s,
     transform 1.2s var(--ease-out) 1.75s;
-}
-.cs-hero__meta {
-  left: calc(var(--pad) + var(--cs-col) * 0);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 .cs-hero__aside {
   right: var(--pad);
@@ -295,7 +288,6 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.is-loaded .cs-hero__meta,
 .is-loaded .cs-hero__aside {
   opacity: 1;
   transform: none;
@@ -757,7 +749,6 @@
   .cs-hero__aside {
     left: var(--pad);
     right: var(--pad);
-    bottom: calc(clamp(36px, 6vh, 64px) + 34px);
     width: auto;
     max-width: 26em;
   }
