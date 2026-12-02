@@ -210,7 +210,7 @@
   transition: border-color 0.5s, box-shadow 0.5s, transform 0.6s var(--ease-out);
 }
 .sx__card--white { background: #fff; color: #0a0a0a; }
-.sx__card--grey { background: #ebebeb; color: #0a0a0a; }
+.sx__card--grey { background: #fff; color: #0a0a0a; } /* all service cards share one colour */
 .sx__card--black,
 .sx__card--blue { background: #fff; color: #0a0a0a; }
 .sx__card.is-active {
