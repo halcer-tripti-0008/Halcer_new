@@ -1,4 +1,4 @@
-const TO = process.env.CONTACT_TO || "hello@halcer.com";
+const TO = process.env.CONTACT_TO || "recruitment@halcer.com";
 const FROM = process.env.CONTACT_FROM || "Halcer Website <onboarding@resend.dev>";
 
 const esc = (s: string) =>

@@ -152,7 +152,7 @@ export const OPERATE = [
   },
 ];
 
-export const CAREERS_EMAIL = "careers@halcer.com";
+export const CAREERS_EMAIL = "recruitment@halcer.com";
 
 export const OPEN_APPLICATION = {
   eyebrow: "Spontaneous application",

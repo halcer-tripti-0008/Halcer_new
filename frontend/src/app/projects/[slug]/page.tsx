@@ -7,6 +7,7 @@ import { PageEffects } from "@/components/PageEffects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getCaseStudies, getCaseStudy } from "@/lib/content";
 import { cssVars } from "@/lib/css";
+import { CASE_STUDY_IMAGES } from "@/data/projectImages";
 import "./project.css";
 
 export async function generateStaticParams() {
@@ -56,6 +57,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="pj-summary reveal" style={cssVars({ "--d": 2 })}>
             {c.summary}
           </p>
+
+          {CASE_STUDY_IMAGES[c.slug] && (
+            <figure className="pj-hero reveal" style={{ ...cssVars({ "--d": 3 }), background: CASE_STUDY_IMAGES[c.slug].bg }}>
+              <img src={CASE_STUDY_IMAGES[c.slug].src} alt={c.title} decoding="async" />
+            </figure>
+          )}
 
           <div className="pj-grid">
             <div className="pj-body">
