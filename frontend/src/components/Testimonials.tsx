@@ -41,7 +41,7 @@ export function Testimonials() {
       </header>
 
       <ol className="journey__cards" ref={cardsRef}>
-        {TESTIMONIALS.map(({ quote, tone }) => (
+        {TESTIMONIALS.map(({ quote, tone, client }) => (
           <li key={quote} className={`jcard jcard--${tone}`}>
             <span className="jcard__quote" aria-hidden="true">
               &rdquo;
@@ -51,8 +51,8 @@ export function Testimonials() {
             </blockquote>
             <span className="jcard__rule" aria-hidden="true" />
             <span className="jcard__client">
-              <strong>Client name</strong>
-              <small>Role, Company</small>
+              <strong>{client ? client.name : "Client name"}</strong>
+              <small>{client ? [client.role, client.company].filter(Boolean).join(", ") : "Role, Company"}</small>
             </span>
           </li>
         ))}

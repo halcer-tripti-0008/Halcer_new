@@ -115,7 +115,7 @@ export function Footer({
       <div className="foot__bar">
         <div className="foot__main">
           <div className="foot__about">
-            <a className="foot__brand" href="#" aria-label="Halcer home">
+            <a className="foot__brand" href="/" aria-label="Halcer home">
               <BrandMark className="foot__mark" />
               <span>HALCER</span>
             </a>

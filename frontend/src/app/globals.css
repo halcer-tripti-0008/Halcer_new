@@ -1823,7 +1823,7 @@ a:focus-visible .roll > span {
 
 .work__tile--mark { grid-area: mark; }
 .work__tile--photo { grid-area: photo; }
-.work__tile--card { grid-area: card; background: var(--work-blue); }
+.work__tile--card { grid-area: card; background: var(--work-ink); }
 .work__tile--list { grid-area: list; }
 .work__tile--brand { grid-area: brand; }
 .work__tile--font { grid-area: font; }
@@ -1859,18 +1859,13 @@ a:focus-visible .roll > span {
   object-fit: cover;
 }
 
-/* Darken photos so the text on top stays readable. */
-.work__tile--photo::after,
-.work__tile--card::after {
+/* Darken all tile photos so the text on top stays readable. */
+.work__tile::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0.15) 35%, rgba(10, 10, 12, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.45) 0%, rgba(10, 10, 12, 0.2) 35%, rgba(10, 10, 12, 0.88) 100%);
   pointer-events: none;
-}
-
-.work__tile--card::after {
-  background: linear-gradient(180deg, rgba(0, 89, 179, 0.55) 0%, rgba(0, 89, 179, 0.75) 45%, #0059b3 78%);
 }
 
 .case-tile__top,

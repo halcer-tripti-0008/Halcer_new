@@ -7,12 +7,12 @@ import { cssVars } from "@/lib/css";
 
 /** Bento slot for each case study (in display order) and its entrance order. The bento has six slots. */
 const TILES: { area: string; i: number; photo?: string }[] = [
-  { area: "photo", i: 2, photo: "/assets/images/projects/photo.jpg" },
-  { area: "mark", i: 0 },
-  { area: "card", i: 1, photo: "/assets/images/projects/card.jpg" },
-  { area: "list", i: 3 },
-  { area: "brand", i: 4 },
-  { area: "font", i: 5 },
+  { area: "photo", i: 2, photo: "/assets/images/projects/prompt-evaluation.jpg" },
+  { area: "mark", i: 0, photo: "/assets/images/projects/llm-evaluation.jpg" },
+  { area: "card", i: 1, photo: "/assets/images/projects/data-quality.jpg" },
+  { area: "list", i: 3, photo: "/assets/images/projects/trace-review.jpg" },
+  { area: "brand", i: 4, photo: "/assets/images/projects/quality-monitoring.jpg" },
+  { area: "font", i: 5, photo: "/assets/images/projects/reliability-testing.jpg" },
 ];
 
 const Arrow = () => (
