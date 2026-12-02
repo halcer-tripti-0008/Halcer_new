@@ -30,7 +30,7 @@ export const TESTIMONIALS: Testimonial[] = [
     tone: "blue",
     quote:
       "Regression suites and a staged rollout with a clear rollback path gave our risk team the confidence to sign off.",
-    client: { name: "Priyank", company: "nimap" },
+    client: { name: "Priyank", company: "Nimap" },
   },
   {
     tone: "blue",
