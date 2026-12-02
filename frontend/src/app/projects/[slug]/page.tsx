@@ -136,6 +136,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/projects/${o.slug}`} className="case-tile">
+                  {CASE_STUDY_IMAGES[o.slug] && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="case-tile__bg" src={CASE_STUDY_IMAGES[o.slug].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  )}
                   <span className="case-tile__top">
                     <span className="case-tile__tag">{o.tag}</span>
                     <span className="case-tile__go">

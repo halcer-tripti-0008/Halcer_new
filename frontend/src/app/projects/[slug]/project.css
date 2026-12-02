@@ -337,15 +337,16 @@
 .pj-all .case-tile {
   min-height: clamp(300px, 26vw, 400px);
 }
-.pj-all .case-tile::after {
+/* Photo tiles (also used by "More case studies" on each case study page) */
+.pj-more__grid .case-tile::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 10, 12, 0.45) 0%, rgba(10, 10, 12, 0.2) 35%, rgba(10, 10, 12, 0.88) 100%);
   pointer-events: none;
 }
-.pj-all .case-tile__top,
-.pj-all .case-tile__body {
+.pj-more__grid .case-tile__top,
+.pj-more__grid .case-tile__body {
   position: relative;
   z-index: 1;
 }
