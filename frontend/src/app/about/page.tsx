@@ -7,8 +7,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import "./about.css";
 
 export const metadata: Metadata = {
-  title: "About us — Halcer",
-  description: "Halcer designs, builds and runs the systems behind AI and GenAI programmes.",
+  title: "About Halcer | AI & GenAI Consulting and Engineering Firm",
+  description:
+    "Halcer is an AI and GenAI consulting and engineering firm. We help organisations design AI strategy, ship production GenAI and equip teams to run it after go-live.",
 };
 
 export default function AboutPage() {

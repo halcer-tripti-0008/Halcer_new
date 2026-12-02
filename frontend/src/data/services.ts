@@ -2,7 +2,7 @@
 export const SERVICES_HERO = {
   title: "Architecture, engineering, and delivery composed as",
   accent: "one practice.",
-  lede: "For organisations advancing AI, GenAI, and cutting-edge technology. Nothing adjacent. Nothing generic.",
+  lede: "AI and GenAI engineering services for organisations taking AI from pilot to production, across software, cloud, data and delivery. Nothing adjacent. Nothing generic.",
   cta: "Speak with a specialist",
 };
 
@@ -27,8 +27,8 @@ export const SERVICES: Service[] = [
     id: "ai-genai-engineering",
     tab: "AI & GenAI engineering",
     title: "AI & GenAI engineering",
-    text: "LLM applications, retrieval, evaluation, MLOps, and AI product work — built against production outcomes, not a demo that expires.",
-    bullets: ["LLM applications", "Retrieval & RAG", "Evaluation", "MLOps"],
+    text: "LLM applications, AI agents, retrieval (RAG), evaluation, and MLOps — built against production outcomes, not a demo that expires.",
+    bullets: ["LLM applications", "AI agents", "Retrieval & RAG", "Evaluation", "MLOps"],
     image: `${IMG}/services-ai-brain.jpg`,
     focus: "50% 50%",
     tone: "white",
@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     id: "software-platforms",
     tab: "Software & platforms",
     title: "Software & platforms",
-    text: "Product engineering, architecture, quality, DevOps, and SRE for systems that have to run under load.",
+    text: "Product engineering, software architecture, quality engineering, DevOps, and SRE for systems that have to run under load.",
     bullets: ["Product engineering", "Architecture", "Quality", "DevOps & SRE"],
     image: `${IMG}/services-software.jpg`,
     focus: "50% 40%",
@@ -47,7 +47,7 @@ export const SERVICES: Service[] = [
     id: "cloud-data-security",
     tab: "Cloud, data & security",
     title: "Cloud, data & security",
-    text: "Cloud architecture, data platforms, identity, and cybersecurity — the cutting-edge stack AI programmes sit on.",
+    text: "Cloud architecture, data platforms, identity, and cybersecurity — the foundations AI programmes run on.",
     bullets: ["Cloud architecture", "Data platforms", "Identity", "Cybersecurity"],
     image: `${IMG}/services-cloud.jpg`,
     focus: "50% 55%",
@@ -74,7 +74,7 @@ export const DOMAINS_HEAD = {
   eyebrow: "Where we go deep",
   title: "Domains we",
   accent: "inhabit.",
-  text: "AI, GenAI, and cutting-edge technology — and the subdisciplines that sit inside them. Nowhere else.",
+  text: "AI, GenAI, and the engineering disciplines inside them: software, cloud, security and data. Nowhere else.",
 };
 
 export const DOMAINS = [

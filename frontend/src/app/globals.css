@@ -2506,6 +2506,18 @@ a:focus-visible .roll > span {
 }
 
 /* Round arrow button, top right (the same arrow as the Industries panels). */
+/* Whole card is a link (stretched over it); the arrow button is just its visual cue. */
+.why__link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+.why__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
 .why__go {
   position: absolute;
   top: calc(14 / 559 * 100cqw);
@@ -2987,7 +2999,8 @@ a:focus-visible .roll > span {
 
 .ind__desc {
   max-width: 28em;
-  margin: clamp(12px, 2vh, 22px) 0 0;
+  /* Bottom margin keeps a clear gap above the Explore button even when the text fills the card. */
+  margin: clamp(12px, 2vh, 22px) 0 clamp(18px, 2.4vh, 26px);
   color: #b4bac1;
   font-size: clamp(14px, 1.15vw, 18px);
   line-height: 1.55;

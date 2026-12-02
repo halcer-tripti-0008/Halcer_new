@@ -41,7 +41,7 @@ export function Industries() {
                 ))}
               </h3>
               <p className="ind__desc">{industry.description}</p>
-              <a className="ind__link" href="#" aria-label={`Explore ${industry.label}`}>
+              <a className="ind__link" href="/services" aria-label={`Explore our services for ${industry.label}`}>
                 <span>Explore</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 17L17 7M8 7h9v9" />

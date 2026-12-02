@@ -51,10 +51,11 @@ export function Hero() {
             </h1>
 
             <p className="lede reveal" style={cssVars({ "--d": 6 })}>
-              Halcer <strong>designs, builds and runs</strong> the systems
-              behind AI and GenAI programmes: the software, cloud, data and
-              security work that decides whether they{" "}
-              <strong>succeed in production.</strong>
+              Halcer is an AI and GenAI engineering partner. We{" "}
+              <strong>design, build and run</strong> the software, cloud, data
+              and security systems behind enterprise AI, from LLM applications
+              and AI agents to RAG pipelines, so they{" "}
+              <strong>succeed in production</strong>, not just in a pilot.
             </p>
 
             <div className="actions reveal" style={cssVars({ "--d": 8 })}>

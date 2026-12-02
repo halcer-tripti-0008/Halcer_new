@@ -25,11 +25,11 @@ export function Who() {
         <div className="who__copy">
           <h2 className="who__title" id="who-title">
             <span className="line">
-              <span>Who we</span>
+              <span>Who is</span>
             </span>
             <span className="line line--last">
               <span>
-                <span className="who__outline">are ?</span>
+                <span className="who__outline">Halcer ?</span>
               </span>
               <Link className="who__arrow" href="/services" aria-label="Explore our services" data-magnetic>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -40,20 +40,20 @@ export function Who() {
           </h2>
 
           <p className="who__tagline">
-            Consulting <span aria-hidden="true">|</span> Engineering <span aria-hidden="true">|</span> Training
+            AI consulting <span aria-hidden="true">|</span> Software engineering <span aria-hidden="true">|</span> Training
           </p>
 
           <div className="who__text">
             <p>
-              We are living in a fundamentally New World &ndash; a world where AI is changing not only the rules of the
-              game, but the game itself in real time.
+              AI is changing the rules of business, and the game itself, in real time. Halcer is an AI and GenAI
+              engineering company that helps enterprises respond with systems that work in production.
             </p>
             <p>
-              At Halcer, AI is in our DNA. We lead with responsible AI to shape a future grounded in a deep commitment
-              to the human experience, driven by our core values. We collaborate with our clients and across our partner
-              ecosystem to enable bold industry disruptions, accelerate innovation, deliver operational excellence, and
-              secure sustainable competitive advantage. Through our Consulting, Software Engineering, and Training
-              expertise, we help businesses be AI-first and future-ready.
+              At Halcer, AI is in our DNA. We lead with responsible AI, with a deep commitment to the human experience
+              and to our core values. Through AI consulting, software engineering and training, we work with clients and
+              our partner ecosystem to turn AI ambition into working systems: LLM applications, AI agents, RAG
+              pipelines, and the cloud, data and security foundations behind them. The goal is simple: help businesses
+              become AI-first and future-ready, with systems that ship rather than demos that stall.
             </p>
           </div>
         </div>
@@ -75,7 +75,7 @@ export function Who() {
           <img
             className="who__photo"
             src="/assets/images/who/who-photo.jpg"
-            alt="Hands typing on a laptop showing a grid of images"
+            alt="Engineer working on AI software on a laptop"
             width={1400}
             height={824}
             loading="lazy"

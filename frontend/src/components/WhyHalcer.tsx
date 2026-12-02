@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { useInView } from "@/hooks/useInView";
 import { useScrollRule } from "@/hooks/useScrollRule";
@@ -15,13 +16,19 @@ interface WhyCard {
   big?: string;
   caption?: string;
   text?: string;
+  /** Where the whole card links to. */
+  href: string;
+  /** Accessible name for that link. */
+  label: string;
 }
 
 const row3: WhyCard[] = [
   {
     blue: true,
     big: "End-to-end",
-    caption: "Trusted partner for the AI era",
+    caption: "From AI strategy to production",
+    href: "/services",
+    label: "Explore our AI services",
     photo: "industries/banking",
     icon: (
       <>
@@ -31,7 +38,9 @@ const row3: WhyCard[] = [
     ),
   },
   {
-    text: "Local expertise, with global scale",
+    text: "Local expertise, global delivery: teams that know your market, across regions and industries",
+    href: "/about",
+    label: "About Halcer",
     photo: "industries/industrial",
     icon: (
       <>
@@ -43,7 +52,9 @@ const row3: WhyCard[] = [
   {
     blue: true,
     big: "AI-powered",
-    caption: "Solutions & accelerators",
+    caption: "Solutions & accelerators for enterprise AI",
+    href: "/services",
+    label: "Explore our AI solutions",
     photo: "industries/software",
     icon: <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />,
   },
@@ -52,7 +63,9 @@ const row3: WhyCard[] = [
 const row2: WhyCard[] = [
   {
     wide: true,
-    text: "Knowledge-obsessed digital leaders: innovators, thought leaders and active open-source contributors, driven to be the authority in the markets we serve",
+    text: "An engineering-led team of AI practitioners and active open-source contributors, building authority in the markets we serve through what we ship and publish",
+    href: "/insights",
+    label: "Read our insights",
     photo: "who/who-photo",
     icon: (
       <>
@@ -63,7 +76,9 @@ const row2: WhyCard[] = [
   },
   {
     wide: true,
-    text: "AI-driven solutions and accelerators that help you achieve your business goals faster and more effectively",
+    text: "Reusable accelerators and engineering patterns that take AI from prototype to production faster",
+    href: "/services",
+    label: "Explore our accelerators and services",
     photo: "projects/card",
     icon: (
       <>
@@ -89,10 +104,10 @@ function WhyRow({ cards, variant, firstIndex }: { cards: WhyCard[]; variant: "3"
             key={card.photo}
             className={classes}
             style={cssVars({ "--n": firstIndex + i })}
-            tabIndex={0}
             onPointerEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
           >
+            <Link className="why__link" href={card.href} aria-label={card.label} />
             <svg className="why__icon" viewBox="0 0 24 24" aria-hidden="true">
               {card.icon}
             </svg>
@@ -154,9 +169,10 @@ export function WhyHalcer() {
             </span>
           </h2>
           <p className="why__intro">
-            Halcer is a trusted partner, delivering seamless value across strategy, execution, and ongoing enablement.
-            With deep experience across industries and teams that work across regions, we bring domain knowledge, global
-            best practices, and local insights to every engagement.
+            Halcer is a single partner for enterprise AI, covering strategy, engineering and ongoing enablement, from
+            the first use case to a system running in production. Our teams work across regions and industries,
+            including financial services, insurance, healthcare and industrial, bringing domain knowledge, global best
+            practices and local insight to every engagement.
           </p>
         </header>
 

@@ -13,10 +13,10 @@ export const PRACTICES: { id: Practice; label: string; tab: string }[] = [
 ];
 
 export const CAREERS_HERO = {
-  title: ["Find high-impact engineering", "& leadership roles."],
+  title: ["Find high-impact AI engineering", "& leadership roles."],
   accent: "Build the systems that matter.",
   lede:
-    "We are deploying world-class specialists across AI & GenAI, platform engineering, distributed architecture, and mission-critical digital delivery.",
+    "Halcer is hiring engineers and leaders across AI & GenAI, platform engineering, distributed architecture, and mission-critical digital delivery.",
   disciplines: [
     "LLM Architecture",
     "MLOps",
@@ -40,7 +40,7 @@ export interface Domain {
 
 export const DOMAINS_HEAD = {
   title: "Choose your practice domain",
-  text: "Halcer operates as elite, modular capability pods. Select a discipline to explore technical mandates and ongoing deployment teams.",
+  text: "Halcer works in small, focused engineering pods. Select a discipline to explore the roles and teams hiring now.",
 };
 
 export const DOMAINS: Domain[] = [

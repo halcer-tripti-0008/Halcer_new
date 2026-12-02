@@ -48,9 +48,9 @@ export function AboutHero() {
           </h1>
         </div>
         <p className="lede reveal" style={cssVars({ "--d": 5 })}>
-          Halcer is a consulting and engineering firm built for the AI era. We partner with organisations to{" "}
-          <strong>design strategy, ship production GenAI,</strong> and leave teams equipped to run it long after
-          go-live.
+          Halcer is an AI and GenAI consulting and engineering firm. We partner with organisations to{" "}
+          <strong>design AI strategy, ship production GenAI,</strong> from LLM applications and AI agents to RAG
+          systems, and leave teams equipped to run it long after go-live.
         </p>
       </div>
     </section>
@@ -229,7 +229,7 @@ export function AboutApproach() {
           <em>approach</em>
         </h2>
         <div className="ab-approach__cols">
-          <p>Every programme is shaped around your outcomes, with engineers embedded alongside your teams from the first workshop to the last release.</p>
+          <p>Every AI programme is shaped around your outcomes, with engineers embedded alongside your teams from the first workshop to the last release.</p>
           <p>The result is AI that is observable, secure and cost-aware, systems your people understand and can own long after we step back.</p>
         </div>
       </div>

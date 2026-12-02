@@ -10,8 +10,9 @@ import { cssVars } from "@/lib/css";
 import "./careers.css";
 
 export const metadata: Metadata = {
-  title: "Careers — Halcer",
-  description: "High-impact engineering and leadership roles across AI & GenAI, platforms, cloud and delivery.",
+  title: "Careers at Halcer | AI, GenAI & Platform Engineering Jobs",
+  description:
+    "Join Halcer: engineering and leadership roles across AI & GenAI, platform engineering, cloud and delivery. See open roles and apply.",
 };
 
 export default async function CareersPage() {

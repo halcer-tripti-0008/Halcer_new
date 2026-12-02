@@ -26,13 +26,13 @@ export const SPACE_SLIDES: SpaceSlide[] = [
     image: `${IMG}/about/commit-1.jpg?v=nogrid`,
   },
   {
-    title: "Governance from day one",
+    title: "AI governance from day one",
     text: "Policy, evaluation, and audit trails are designed in with the architecture—never retrofitted after an incident forces the conversation.",
     note: "Policy, evals, and audit trails by design",
     image: `${IMG}/about/commit-2.jpg?v=nogrid`,
   },
   {
-    title: "Own the whole stack",
+    title: "Own the whole AI stack",
     text: "Data foundations, platform, application, and enablement sit with one accountable team—so nothing gets lost in the hand-off between vendors.",
     note: "One accountable team, end to end",
     image: `${IMG}/about/commit-3.jpg?v=nogrid`,
@@ -68,7 +68,7 @@ export const APPROACH_IMAGE = `${IMG}/who/who-photo.jpg`;
 export const INDUSTRIES_EYEBROW = "Where we work";
 export const INDUSTRIES_HEADING = "AI built for how your industry actually runs.";
 export const INDUSTRIES_INTRO =
-  "From regulated finance to global trade, we embed with the teams who own the workflow and ship automation that holds up under real-world scrutiny.";
+  "From regulated finance to heavy industry, we embed with the teams who own the workflow and ship AI that holds up under real-world scrutiny.";
 
 export interface IndustryCard {
   title: string;
@@ -79,22 +79,22 @@ export interface IndustryCard {
 export const INDUSTRY_CARDS: IndustryCard[] = [
   {
     title: "Banking & Financial Services",
-    text: "Platforms that carry strict controls: identity, data lineage, resilience and evidence for reviewers.",
+    text: "AI platforms built for strict controls: identity, data lineage, resilience and audit evidence for reviewers, across onboarding, KYC, compliance and operations.",
     image: `${IMG}/about/industry-1.jpg`,
   },
   {
     title: "Insurance",
-    text: "Empowering insurance businesses with intelligent technology to streamline operations, manage risk, and deliver seamless customer experiences.",
+    text: "GenAI and automation for insurers: faster claims and underwriting workflows, stronger risk management and smoother customer experiences.",
     image: `${IMG}/about/industry-2.jpg`,
   },
   {
     title: "Industrial",
-    text: "Plant, fleet and supply-chain systems that have to keep running while they are modernised.",
+    text: "AI and software for plant, fleet and supply-chain systems that have to keep running while they are modernised.",
     image: `${IMG}/about/industry-3.jpg`,
   },
   {
     title: "Software & Hi-Tech",
-    text: "Product companies scaling engineering teams, platforms and AI features at the same time.",
+    text: "Engineering support for product companies scaling teams, platforms and AI features at the same time.",
     image: `${IMG}/about/industry-4.jpg`,
   },
 ];

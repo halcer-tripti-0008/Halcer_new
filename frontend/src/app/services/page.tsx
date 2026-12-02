@@ -12,8 +12,9 @@ import { cssVars } from "@/lib/css";
 import "./services.css";
 
 export const metadata: Metadata = {
-  title: "Services — Halcer",
-  description: "Architecture, engineering and delivery composed as one practice.",
+  title: "AI & GenAI Engineering Services | Halcer",
+  description:
+    "Halcer's AI and GenAI services: AI engineering, software and platforms, cloud, data and security, and digital delivery, composed as one practice. Talk to a specialist.",
 };
 
 export default async function ServicesPage() {

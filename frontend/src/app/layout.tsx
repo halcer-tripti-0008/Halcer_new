@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Halcer — Intelligence has changed the terms",
-  description: "Halcer designs, builds and runs the systems behind AI and GenAI programmes.",
+  title: "Halcer | AI & GenAI Engineering, Software, Cloud and Data Services",
+  description:
+    "Halcer designs, builds and runs enterprise AI and GenAI systems: LLM applications, AI agents, RAG, cloud, data and security. Talk to a specialist.",
 };
 
 export const viewport: Viewport = {

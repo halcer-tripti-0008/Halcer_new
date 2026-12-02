@@ -123,9 +123,9 @@ export const BRIEFS_STEP = 3;
 export const OUTLOOK = {
   eyebrow: "Outlook 2026",
   title: "The AI-native IT organisation is already here",
-  text: "Engineering teams now compose on-site core, remote specialists, and project-based AI experts in the same sprint. Those who prevail will blend those sources without confusing the architecture or diluting delivery culture.",
+  text: "Enterprise engineering teams now combine an on-site core, remote specialists, and project-based AI experts in the same sprint. The organisations that succeed will blend those sources without confusing the architecture or diluting delivery culture.",
   quote:
-    "Our outlook examines scarce capabilities, GenAI in production, and platforms that operators can use — written for people who run programmes, not for a headline.",
-  cta: "Request the briefing",
+    "Our 2026 outlook covers scarce AI and engineering skills, GenAI in production, and platforms that operators can actually use. It is written for people who run programmes, not for a headline.",
+  cta: "Request the Outlook 2026 briefing",
   image: `${IMG}/insights/outlook.jpg`,
 };

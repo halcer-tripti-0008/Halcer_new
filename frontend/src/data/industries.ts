@@ -13,7 +13,8 @@ export const INDUSTRIES: Industry[] = [
   {
     name: [{ text: "Banking &" }, { text: "Financial Services", muted: true }],
     label: "Banking and Financial Services",
-    description: "Platforms that carry strict controls: identity, data lineage, resilience and evidence for reviewers.",
+    description:
+      "AI platforms built for strict controls: identity, data lineage, resilience and audit evidence for reviewers, across onboarding, KYC, compliance and operations.",
     image: "banking",
     alt: "Advisers reviewing financial analytics with a client",
     width: 735,
@@ -23,7 +24,7 @@ export const INDUSTRIES: Industry[] = [
     name: [{ text: "Insurance" }],
     label: "Insurance",
     description:
-      "Empowering insurance businesses with intelligent technology to streamline operations, manage risk, and deliver seamless customer experiences.",
+      "GenAI and automation for insurers: faster claims and underwriting workflows, stronger risk management and smoother customer experiences.",
     image: "insurance",
     alt: "Rain on a clear umbrella",
     width: 1000,
@@ -32,7 +33,8 @@ export const INDUSTRIES: Industry[] = [
   {
     name: [{ text: "Healthcare" }],
     label: "Healthcare",
-    description: "Regulated data, clinical workflows and research platforms where auditability matters as much as speed.",
+    description:
+      "AI for healthcare: regulated data, clinical workflows and research platforms where auditability matters as much as speed.",
     image: "healthcare",
     alt: "Gloved hand holding a petri dish",
     width: 1000,
@@ -41,7 +43,8 @@ export const INDUSTRIES: Industry[] = [
   {
     name: [{ text: "Life" }, { text: "Sciences", muted: true }],
     label: "Life Sciences",
-    description: "Data-heavy environments that need reproducible pipelines and careful model evaluation.",
+    description:
+      "AI for data-heavy life sciences teams: reproducible pipelines and careful model evaluation, so results can be trusted and repeated.",
     image: "lifesciences",
     alt: "Researcher loading sample tubes with a pipette",
     width: 1000,
@@ -50,7 +53,7 @@ export const INDUSTRIES: Industry[] = [
   {
     name: [{ text: "Industrial" }],
     label: "Industrial",
-    description: "Plant, fleet and supply-chain systems that have to keep running while they are modernised.",
+    description: "AI and software for plant, fleet and supply-chain systems that have to keep running while they are modernised.",
     image: "industrial",
     alt: "Steel plant interior with overhead cranes",
     width: 1000,
@@ -59,7 +62,7 @@ export const INDUSTRIES: Industry[] = [
   {
     name: [{ text: "Software &" }, { text: "Hi-Tech", muted: true }],
     label: "Software and Hi-Tech",
-    description: "Product companies scaling engineering teams, platforms and AI features at the same time.",
+    description: "Engineering support for product companies scaling teams, platforms and AI features at the same time.",
     image: "software",
     alt: "Hands typing on a laptop showing code",
     width: 1000,
