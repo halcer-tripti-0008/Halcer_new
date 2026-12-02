@@ -930,9 +930,13 @@
     width: 72px;
     height: 72px;
   }
+  /* sparkle beside the tag badge, clear of the breadcrumb */
   .pj .pj-deco--spark1 {
+    top: calc(var(--nav-h) + 118px);
     left: auto;
     right: var(--pad);
+    width: 24px;
+    height: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

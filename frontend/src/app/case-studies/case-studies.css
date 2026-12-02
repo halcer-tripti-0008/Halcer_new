@@ -482,7 +482,7 @@
   transform: translate3d(0, calc((1 - var(--o)) * 24px), 0);
 }
 .cs-statement__overlay .cs-eyebrow {
-  color: var(--cs-blue-text);
+  color: rgba(255, 255, 255, 0.82); /* white reads on any part of the photo; blue got lost on it */
 }
 .cs-statement__overlay h2 {
   font-size: clamp(24px, 2.4vw, 44px);
@@ -787,6 +787,10 @@
   }
   .cs-statement__overlay-head {
     align-self: flex-start;
+  }
+  /* clear the floating phone header (logo + menu pill) */
+  .cs-statement__overlay {
+    padding-top: calc(var(--nav-h) + 64px);
   }
 
   .cs-voice__quote,
