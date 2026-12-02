@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudiesMotion } from "@/components/case-studies/CaseStudiesMotion";
+import { Doodle, DotRing, Icon, Sparkle, Squiggle, type CaseIcon } from "@/components/case-studies/Doodles";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
 import { PageEffects } from "@/components/PageEffects";
@@ -26,11 +27,16 @@ const Arrow = () => (
   </svg>
 );
 
-/** Section heading: a small gray number above it, heading in black. */
-const Title = ({ children, index }: { children: string; index?: number }) => (
-  <div className="pj-sec__head">
-    {index !== undefined && <span className="pj-sec__num">{String(index).padStart(2, "0")}</span>}
-    <h2 className="pj-h2">{children}</h2>
+/** Section heading: icon badge and a small gray number, then the heading in black. */
+const Title = ({ children, index, icon }: { children: string; index?: number; icon: CaseIcon }) => (
+  <div className="pj-sec__title">
+    <span className="pj-badge-icon">
+      <Icon name={icon} />
+    </span>
+    <span className="pj-sec__titles">
+      {index !== undefined && <span className="pj-sec__num">{String(index).padStart(2, "0")}</span>}
+      <h2 className="pj-h2">{children}</h2>
+    </span>
   </div>
 );
 
@@ -39,25 +45,34 @@ const Paragraphs = ({ lines }: { lines?: string[] }) => lines?.map((t) => <p key
 const hasContent = (b?: CaseBlock) => Boolean(b?.text?.length || b?.list?.length || b?.after?.length);
 
 /**
- * One numbered section: heading on the left (it stays in view while the text scrolls), content on the right.
- * `result` sets the text in a light-gray panel, larger, for the outcome.
+ * One numbered section: heading (with its icon badge and a large line drawing under it) on the left, content on
+ * the right. `result` sets the text in a light-gray panel, larger, for the outcome.
  */
 function Section({
+  id,
   title,
+  icon,
   index,
   block = {},
   result,
   children,
 }: {
+  id: string;
   title: string;
+  icon: CaseIcon;
   index: number;
   block?: CaseBlock;
   result?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <section className={`pj-sec${result ? " pj-sec--result" : ""}`} data-cs-in>
-      <Title index={index}>{title}</Title>
+    <section id={id} className={`pj-sec${result ? " pj-sec--result" : ""}`} data-cs-in>
+      <div className="pj-sec__head">
+        <Title index={index} icon={icon}>
+          {title}
+        </Title>
+        <Doodle name={icon} />
+      </div>
       <div className="pj-sec__body">
         <Paragraphs lines={block.text} />
         {block.list?.length ? (
@@ -96,12 +111,32 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const stack = c.stack ?? [];
   const facts = [{ label: "Service", value: c.tag }, ...(c.facts ?? [])].filter((f) => f.label && f.value);
   // Sections with content, in page order; they are numbered 01, 02 ... The flow diagram goes with the solutions.
-  const sections = [
-    { title: "Overview", block: { text: c.overview } },
-    { title: "Challenges", block: c.challenges },
-    { title: "Halcer's Tailored Transformation", block: c.transformation },
-    { title: "Our Transformative Solutions", block: c.solutions, flow: true },
-    { title: "Ongoing Digital Partnership", block: { text: c.partnership }, result: true },
+  // Reading time from the page's own words (about 200 words a minute)
+  const words = [
+    c.summary,
+    ...(c.overview ?? []),
+    ...[c.challenges, c.transformation, c.solutions].flatMap((b) => [...(b?.text ?? []), ...(b?.list ?? []), ...(b?.after ?? [])]),
+    ...(c.flow?.steps ?? []),
+    ...(c.partnership ?? []),
+  ]
+    .join(" ")
+    .split(/\s+/).length;
+  const readMinutes = Math.max(1, Math.round(words / 200));
+  const sections: {
+    id: string;
+    title: string;
+    short: string;
+    note: string;
+    icon: CaseIcon;
+    block?: CaseBlock;
+    flow?: boolean;
+    result?: boolean;
+  }[] = [
+    { id: "overview", title: "Overview", short: "Overview", note: "The problem and the goal", icon: "overview" as const, block: { text: c.overview } },
+    { id: "challenges", title: "Challenges", short: "Challenges", note: "What made it hard", icon: "challenges" as const, block: c.challenges },
+    { id: "transformation", title: "Halcer's Tailored Transformation", short: "Transformation", note: "How we approached it", icon: "transformation" as const, block: c.transformation },
+    { id: "solutions", title: "Our Transformative Solutions", short: "Solutions", note: "What we delivered", icon: "solutions" as const, block: c.solutions, flow: true },
+    { id: "partnership", title: "Ongoing Digital Partnership", short: "Partnership", note: "The result", icon: "partnership" as const, block: { text: c.partnership }, result: true },
   ].filter((x) => hasContent(x.block) || (x.flow && c.flow));
 
   return (
@@ -110,6 +145,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <main className="pj">
         {/* Hero: title on the left, the project picture on the right */}
         <header className="pj-top">
+          {/* decorative doodles */}
+          <Sparkle className="pj-deco pj-deco--spark1" />
+          <Sparkle className="pj-deco pj-deco--spark2" />
+          <DotRing className="pj-deco pj-deco--ring" />
+          <Squiggle className="pj-deco pj-deco--squiggle" />
+          <span className="pj-deco pj-deco--block" aria-hidden="true" />
           <div className="pj-top__text">
             <nav className="pj-crumb reveal" aria-label="Breadcrumb" style={cssVars({ "--d": 0 })}>
               <Link href="/">Home</Link>
@@ -128,6 +169,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="pj-summary reveal" style={cssVars({ "--d": 3 })}>
               {c.summary}
             </p>
+            <dl className="pj-meta reveal" style={cssVars({ "--d": 4 })}>
+              <div>
+                <dt>Service</dt>
+                <dd>{c.tag}</dd>
+              </div>
+              <div>
+                <dt>Case study</dt>
+                <dd>{num}</dd>
+              </div>
+              <div>
+                <dt>Read time</dt>
+                <dd>{readMinutes} min</dd>
+              </div>
+            </dl>
           </div>
           {img && (
             <figure className="pj-top__frame reveal" style={cssVars({ "--d": 3 })}>
@@ -139,9 +194,47 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
         </header>
 
+        {/* At a glance: one circle per section, joined by chevrons; each jumps to its section */}
+        <nav className="pj-steps" aria-label="Case study sections">
+          <p className="pj-steps__label" data-cs-in>
+            <span className="pj-badge-icon pj-badge-icon--small">
+              <Icon name="details" />
+            </span>
+            At a glance
+          </p>
+          <ol>
+            {sections.map((sec, i) => (
+              <li key={sec.id} data-cs-in style={cssVars({ "--d": i })}>
+                {i > 0 && (
+                  <span className="pj-steps__chevrons" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                )}
+                <a href={`#${sec.id}`} className="pj-step">
+                  <span className="pj-step__circle">
+                    <Icon name={sec.icon} />
+                  </span>
+                  <span className="pj-step__name">{sec.short}</span>
+                  <span className="pj-step__note">{sec.note}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         <article className="pj-wrap">
+          {/* dashed path winding down behind the sections; it draws in as you read */}
+          <svg className="pj-trail" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true" data-cs-scroll="through">
+            <path
+              d="M38 0 C38 60 70 70 70 130 S10 210 12 290 S88 380 86 470 S20 560 22 640 S80 730 78 810 S36 900 40 1000"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
           {sections.map((sec, i) => (
-            <Section key={sec.title} title={sec.title} index={i + 1} block={sec.block} result={sec.result}>
+            <Section key={sec.id} id={sec.id} title={sec.title} icon={sec.icon} index={i + 1} block={sec.block} result={sec.result}>
               {sec.flow && c.flow && (
                 <div className="pj-flow-wrap">
                   <h3 className="pj-h3">{c.flow.heading}</h3>
@@ -160,9 +253,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           ))}
 
           {/* Technology stack (when listed) and the project facts beside it */}
-          <section className={`pj-tech${stack.length ? "" : " pj-tech--facts-only"}`} data-cs-in>
+          <section id="details" className={`pj-tech${stack.length ? "" : " pj-tech--facts-only"}`} data-cs-in>
             <div className="pj-tech__stack">
-              <Title index={sections.length + 1}>{stack.length ? "Technology Stack" : "Project Details"}</Title>
+              <Title index={sections.length + 1} icon="details">
+                {stack.length ? "Technology Stack" : "Project Details"}
+              </Title>
               {stack.length > 0 && (
                 <ul className="pj-stack">
                   {stack.map((t) => (

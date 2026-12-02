@@ -9,7 +9,10 @@
   --pj-soft: #f4f4f4; /* light gray panels */
   --pj-softer: #fafafa;
   --pj-max: 1240px;
-  background: #fff;
+  --pj-doodle: #cdcdcd; /* line drawings */
+  /* space under the closing band lives inside the page (a margin there would show the dark page behind it) */
+  padding-bottom: clamp(60px, 9vh, 100px);
+  background: url("/assets/images/doodles/topo.svg") center top / 1600px auto repeat-y, #fff;
   color: var(--pj-ink);
 }
 .pj h1,
@@ -53,13 +56,13 @@
   align-items: center;
   gap: clamp(32px, 5vw, 80px);
   padding: calc(var(--nav-h) + clamp(48px, 8vh, 96px)) max(var(--pad), (100% - var(--pj-max)) / 2) clamp(56px, 9vh, 100px);
+  overflow: hidden;
   border-bottom: 1px solid var(--pj-line);
-  /* light gray backdrop with a faint grid */
+  /* light gray backdrop with contour lines */
   background:
-    linear-gradient(var(--pj-soft), rgba(244, 244, 244, 0) 70%),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.035) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(rgba(10, 10, 10, 0.035) 1px, transparent 1px) 0 0 / 64px 64px,
-    var(--pj-softer);
+    radial-gradient(60% 80% at 85% 30%, #fff 0%, rgba(255, 255, 255, 0) 70%),
+    url("/assets/images/doodles/topo.svg") center / 1600px auto,
+    var(--pj-soft);
 }
 .pj-crumb {
   display: flex;
@@ -173,6 +176,15 @@
   display: grid;
   gap: 12px;
 }
+.pj-sec__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pj-sec__titles {
+  display: grid;
+  gap: 4px;
+}
 .pj-sec__num {
   color: var(--pj-mute);
   font-size: 12px;
@@ -182,7 +194,7 @@
 .pj-sec__body {
   display: grid;
   gap: 16px;
-  padding-top: 26px; /* lines the first line up with the heading */
+  padding-top: 18px; /* lines the first line up with the heading */
   color: var(--pj-text);
   font-size: clamp(15px, 1.1vw, 18px);
   line-height: 1.7;
@@ -497,7 +509,7 @@
   color: #fff;
 }
 
-/* Closing prompt: black band */
+/* Closing prompt: gray band (sets it apart from the black footer below) */
 .pj-cta {
   display: flex;
   flex-wrap: wrap;
@@ -506,11 +518,12 @@
   gap: 18px;
   width: calc(100% - 2 * var(--pad));
   max-width: calc(var(--pj-max) - 2 * var(--pad));
-  margin: 0 auto clamp(60px, 9vh, 100px);
+  margin: 0 auto;
   padding: clamp(28px, 3.4vw, 44px);
+  border: 1px solid #dcdcdc;
   border-radius: 24px;
-  background: var(--pj-ink);
-  color: #fff;
+  background: #ebebeb;
+  color: var(--pj-ink);
 }
 .pj-cta p {
   font-size: clamp(18px, 1.6vw, 26px);
@@ -524,15 +537,15 @@
   min-height: 48px;
   padding: 0 24px;
   border-radius: 999px;
-  background: #fff;
-  color: var(--pj-ink);
+  background: var(--pj-ink);
+  color: #fff;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
 .pj-cta__btn:hover,
 .pj-cta__btn:focus-visible {
-  background: #d9d9d9;
+  background: #3d3d3d;
 }
 
 /* ---------- Tablet & mobile ---------- */
@@ -572,6 +585,371 @@
 @media (prefers-reduced-motion: reduce) {
   .js .pj [data-cs-in] {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Doodles: contour lines, icon badges, line drawings, process strip, dashed trail
+   ========================================================================== */
+
+/* Icon badge: black rounded square with a white line icon */
+.pj-badge-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--pj-ink);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(10, 10, 10, 0.6);
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+}
+/* pops in with its section (only once JavaScript is running, so it is never stuck small) */
+.js .pj [data-cs-in]:not(.is-in) .pj-badge-icon {
+  transform: rotate(-6deg) scale(0.6);
+}
+.pj-badge-icon--small {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.pj .pj-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.pj-badge-icon--small .pj-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Large line drawing under each section heading: draws itself in, then floats */
+.pj .pj-doodle {
+  width: clamp(120px, 13vw, 180px);
+  height: auto;
+  margin: 28px 0 0 4px;
+  fill: none;
+  stroke: var(--pj-doodle);
+  stroke-width: 1.6;
+  animation: pj-float 7s ease-in-out infinite;
+}
+.pj-doodle path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s var(--ease-in-out);
+  transition-delay: calc(var(--i, 0) * 180ms + 300ms);
+}
+.is-in .pj-doodle path {
+  stroke-dashoffset: 0;
+}
+@keyframes pj-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+/* Hero decorations */
+.pj-top > :not(.pj-deco) {
+  position: relative;
+  z-index: 1;
+}
+.pj-deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.pj .pj-deco--spark1,
+.pj .pj-deco--spark2 {
+  width: 34px;
+  height: 34px;
+  fill: var(--pj-ink);
+  stroke: none;
+  animation: pj-twinkle 4s ease-in-out infinite;
+}
+.pj .pj-deco--spark1 {
+  top: calc(var(--nav-h) + 40px);
+  left: 46%;
+}
+.pj .pj-deco--spark2 {
+  bottom: 14%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  fill: #9a9a9a;
+  animation-delay: -2s;
+}
+.pj .pj-deco--ring {
+  top: 18%;
+  right: 30%;
+  width: 170px;
+  height: 170px;
+  fill: none;
+  stroke: #b8b8b8;
+  stroke-width: 2.4;
+  stroke-dasharray: 0.1 9;
+  stroke-linecap: round;
+  animation: pj-spin 40s linear infinite;
+}
+.pj .pj-deco--squiggle {
+  bottom: 9%;
+  left: max(var(--pad), (100% - var(--pj-max)) / 2);
+  width: 150px;
+  height: 38px;
+  fill: none;
+  stroke: #bdbdbd;
+  stroke-width: 2;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: pj-draw 2.4s var(--ease-in-out) 1s forwards;
+}
+.pj-deco--block {
+  top: 42%;
+  right: 0;
+  width: clamp(80px, 12vw, 200px);
+  height: 34%;
+  border-radius: 24px 0 0 24px;
+  background: #e2e2e2;
+}
+@keyframes pj-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7) rotate(45deg);
+    opacity: 0.6;
+  }
+}
+@keyframes pj-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pj-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero facts row (like "Tools / Time duration") */
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(24px, 3vw, 48px);
+  margin-top: clamp(24px, 3.4vh, 36px) !important;
+  padding-top: 20px;
+  border-top: 1px dashed #cfcfcf;
+}
+.pj-meta div {
+  display: grid;
+  gap: 4px;
+}
+.pj-meta dt {
+  color: var(--pj-mute);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pj-meta dd {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* "At a glance" process strip: circles joined by animated chevrons */
+.pj-steps {
+  max-width: var(--pj-max);
+  margin: 0 auto;
+  padding: clamp(48px, 8vh, 90px) var(--pad) clamp(8px, 2vh, 20px);
+}
+.pj-steps__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(24px, 4vh, 40px) !important;
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.pj-steps ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-steps li {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+}
+.pj-steps li:first-child {
+  flex: 0 1 auto;
+}
+.pj-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 124px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.pj-step__circle {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 6px;
+  border: 1.5px solid #cfcfcf;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pj-ink);
+  box-shadow: 0 0 0 8px rgba(244, 244, 244, 0.9);
+  transition:
+    background-color 0.35s var(--ease-soft),
+    color 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft),
+    transform 0.5s var(--ease-out);
+}
+.pj-step__circle .pj-icon {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.4;
+}
+.pj-step:hover .pj-step__circle,
+.pj-step:focus-visible .pj-step__circle {
+  transform: translateY(-4px);
+  border-color: var(--pj-ink);
+  background: var(--pj-ink);
+  color: #fff;
+}
+.pj-step__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.pj-step__note {
+  color: var(--pj-mute);
+  font-size: 13px;
+  line-height: 1.4;
+}
+/* four chevrons that light up one after another, on a loop */
+.pj-steps__chevrons {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 40px;
+}
+.pj-steps__chevrons i {
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #9a9a9a;
+  border-right: 2px solid #9a9a9a;
+  transform: rotate(45deg);
+  opacity: 0.25;
+  animation: pj-chevron 1.8s ease-in-out infinite;
+}
+.pj-steps__chevrons i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.pj-steps__chevrons i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.pj-steps__chevrons i:nth-child(4) {
+  animation-delay: 0.6s;
+}
+@keyframes pj-chevron {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  40% {
+    opacity: 1;
+    border-color: var(--pj-ink);
+  }
+}
+
+/* Dashed trail winding behind the sections; draws downwards as you read (--p from the motion script) */
+.pj-wrap {
+  position: relative;
+}
+.pj-wrap > :not(.pj-trail) {
+  position: relative;
+  z-index: 1;
+}
+.pj .pj-trail {
+  position: absolute;
+  inset: 0 var(--pad);
+  z-index: 0;
+  width: calc(100% - 2 * var(--pad));
+  height: 100%;
+  fill: none;
+  stroke: #c9c9c9;
+  stroke-width: 1.6;
+  stroke-dasharray: 7 9;
+  stroke-linecap: round;
+  pointer-events: none;
+  clip-path: inset(0 0 calc((1 - var(--p, 0)) * 100%) 0);
+}
+
+@media (max-width: 900px) {
+  .pj .pj-doodle,
+  .pj .pj-trail,
+  .pj-deco--block,
+  .pj .pj-deco--ring,
+  .pj .pj-deco--squiggle {
+    display: none;
+  }
+  .pj-badge-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  .pj-steps ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 24px 12px;
+  }
+  .pj-steps__chevrons {
+    display: none;
+  }
+  .pj-step {
+    width: auto;
+  }
+  .pj-step__circle {
+    width: 72px;
+    height: 72px;
+  }
+  .pj .pj-deco--spark1 {
+    left: auto;
+    right: var(--pad);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj .pj-doodle,
+  .pj .pj-deco,
+  .pj-steps__chevrons i {
+    animation: none !important;
+  }
+  .pj-doodle path,
+  .pj .pj-deco--squiggle {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .pj-steps__chevrons i {
+    opacity: 0.6;
+  }
+  .pj-badge-icon {
     transform: none;
     transition: none;
   }

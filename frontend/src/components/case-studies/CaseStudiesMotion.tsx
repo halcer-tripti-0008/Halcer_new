@@ -8,6 +8,8 @@ import { prefersReducedMotion } from "@/lib/css";
  * - `[data-cs-in]` elements get `is-in` the first time they come on screen (CSS plays the entrance).
  * - `[data-cs-scroll="sticky"]` sections get `--p` = 0..1 while their sticky stage scrolls past.
  * - `[data-cs-scroll="enter"]` sections get `--p` = 0..1 as they rise into the window.
+ * - `[data-cs-scroll="through"]` elements get `--p` = 0..1 as the reading line (75% down the window) passes
+ *   from their top to their bottom.
  * With reduced motion everything is shown in its final state.
  */
 export function CaseStudiesMotion() {
@@ -41,10 +43,13 @@ export function CaseStudiesMotion() {
       for (const el of scrolled) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -vh || r.top > vh * 2) continue;
+        const mode = el.dataset.csScroll;
         const p =
-          el.dataset.csScroll === "sticky"
+          mode === "sticky"
             ? -r.top / Math.max(1, r.height - vh) // 0 when the stage pins, 1 when it lets go
-            : (vh - r.top) / Math.max(1, Math.min(r.height, vh)); // 0 as it enters, 1 once fully in
+            : mode === "through"
+              ? (vh * 0.75 - r.top) / Math.max(1, r.height) // reading line from top to bottom
+              : (vh - r.top) / Math.max(1, Math.min(r.height, vh)); // 0 as it enters, 1 once fully in
         el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
       }
     };
