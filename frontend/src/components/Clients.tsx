@@ -4,6 +4,11 @@ import { logoSrc, type Client } from "@/data/clients";
 import { useInView } from "@/hooks/useInView";
 import { cssVars } from "@/lib/css";
 
+/** Logos drawn in their own brand colours instead of the flat mask colour. Only files that really contain brand
+ *  colours are listed: the others are white, light-grey or black artwork made to be recoloured by the mask, and
+ *  would vanish (or stay flat) on the white page. */
+const ORIGINAL_COLOUR = new Set(["nec.svg", "kotak.svg", "logo-9.svg", "saviant.svg", "statusneo.svg", "nimap.svg"]);
+
 /** Logo wall. Logos are CSS masks (`--logo`), so they take the text colour. */
 export function Clients({ clients }: { clients: Client[] }) {
   const [ref, inView] = useInView<HTMLElement>();
@@ -25,7 +30,7 @@ export function Clients({ clients }: { clients: Client[] }) {
           <li key={client.file} style={cssVars({ "--n": n })}>
             <a href={client.url} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} website`}>
               <span
-                className="clients__logo"
+                className={`clients__logo${ORIGINAL_COLOUR.has(client.file) ? " clients__logo--colour" : ""}`}
                 role="img"
                 aria-label={client.name}
                 style={cssVars({

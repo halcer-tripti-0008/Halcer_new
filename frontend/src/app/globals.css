@@ -1592,11 +1592,23 @@ a:focus-visible .roll > span {
     color 0.45s var(--ease-soft);
 }
 
-/* Fade the rest of the wall while one logo is hovered. */
-.clients__grid:hover .clients__logo {
+/* Brand-colour logo: shown as a normal image (its own fill colours) rather than a one-colour mask. */
+.clients__logo--colour {
+  background: var(--logo) center / contain no-repeat;
+  -webkit-mask: none;
+  mask: none;
+}
+.clients__grid .clients__logo--colour:hover {
+  color: inherit; /* keep its brand colour on hover instead of turning blue */
+}
+
+/* Logos are fully visible by default. Only while the pointer is on one logo does the rest of the wall fade
+   (not when it's over the gaps between logos). */
+.clients__grid:has(.clients__logo:hover) .clients__logo {
   opacity: 0.25;
 }
 
+.clients__grid:has(.clients__logo:hover) .clients__logo:hover,
 .clients__grid .clients__logo:hover {
   opacity: 1;
   color: var(--c-blue);
