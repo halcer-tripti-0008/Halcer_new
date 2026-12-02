@@ -1,8 +1,7 @@
 /**
- * PLACEHOLDER contact details: random numbers and addresses for now (555-01xx numbers are reserved
- * for fiction). Replace with Halcer's real details before publishing.
+ * Halcer's contact details, used when the database has none saved (the team can change them in Admin → Contact).
  */
-export const CONTACT_PHONE = { label: "+1 (555) 013-2047", href: "tel:+15550132047" };
+export const CONTACT_PHONE = { label: "+91 7880182288", href: "tel:+917880182288" };
 export const CONTACT_EMAIL = "hello@halcer.com";
 export const CONTACT_ADDRESS = "Atulya IT Park, 618, Bhawarkua Main Rd, Indrapuri Colony, Indore, Madhya Pradesh 452001";
 
