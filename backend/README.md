@@ -24,7 +24,8 @@ backend/
 ├── tests/                   # pytest suite (in-memory MongoDB, no server needed)
 ├── requirements.txt / requirements-dev.txt
 ├── .env.example
-└── docker-compose.yml       # optional local MongoDB
+├── Dockerfile               # the API as a container (also usable for hosting)
+└── docker-compose.yml       # local: the API in Docker, plus an optional MongoDB container
 ```
 
 To add a collection, add a schema, a repository and a route, then register the router in `main.py`.
@@ -42,6 +43,20 @@ docker compose up -d              # or any MongoDB: local install, Atlas, etc.
 python -m app.seed                # load clients, domains, roles, articles, case studies
 uvicorn app.main:app --reload --port 8000
 ```
+
+### With Docker (if Windows blocks the venv)
+
+Windows **Smart App Control** blocks the unsigned compiled libraries Python installs (for example
+`DLL load failed while importing _pydantic_core: An Application Control policy has blocked this file`).
+Running the API in Docker avoids it. With Docker Desktop running and `.env` filled in:
+
+```bash
+cd backend
+docker compose up --build api     # API on http://localhost:8000, using MongoDB on this PC
+docker compose --profile db up --build   # or: API + a MongoDB container (set DOCKER_MONGODB_URI=mongodb://mongo:27017)
+```
+
+Code changes in `app/` reload automatically. Stop with `Ctrl+C`, or `docker compose down` if started with `-d`.
 
 Then set `HALCER_API_URL=http://localhost:8000` in `frontend/.env.local` so the pages read from the database.
 

@@ -14,6 +14,7 @@ import {
   type Role,
 } from "@/data/careers";
 import { cssVars } from "@/lib/css";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 
 type Filter = { q: string; practice: Practice | "all"; location: string };
 const EMPTY: Filter = { q: "", practice: "all", location: "any" };
@@ -55,8 +56,10 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
     [filter, allRoles],
   );
 
-  const scrollToRoles = () =>
-    document.getElementById("open-roles")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToRoles = () => {
+    const roles = document.getElementById("open-roles");
+    if (roles) smoothScrollTo(roles);
+  };
 
   const apply = (next: Filter, scroll = true) => {
     setDraft(next);

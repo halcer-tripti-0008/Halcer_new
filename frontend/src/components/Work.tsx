@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useInView } from "@/hooks/useInView";
 import type { CaseStudyCard } from "@/lib/content";
 import { cssVars } from "@/lib/css";
-import { CASE_STUDY_IMAGES } from "@/data/projectImages";
 
 /** Bento slot for each case study, in case study number order (reading order: top-left, top-right, then down),
- *  and its entrance order. The bento has six slots. The photo comes from CASE_STUDY_IMAGES by slug. */
+ *  and its entrance order. The bento has six slots. */
 const TILES: { area: string; i: number }[] = [
   { area: "mark", i: 0 },
   { area: "photo", i: 2 },
@@ -16,6 +15,16 @@ const TILES: { area: string; i: number }[] = [
   { area: "brand", i: 4 },
   { area: "font", i: 5 },
 ];
+
+/** Full-size tile photos for the original six case studies; any other case study shows its own picture. */
+const TILE_PHOTOS: Record<string, string> = {
+  "llm-prompt-evaluation": "/assets/images/projects/prompt-evaluation.jpg",
+  "ai-data-quality-pipeline": "/assets/images/projects/llm-evaluation.jpg",
+  "prompt-engineering-edge-cases": "/assets/images/projects/data-quality.jpg",
+  "trace-review-failure-analysis": "/assets/images/projects/trace-review.jpg",
+  "quality-monitoring-framework": "/assets/images/projects/quality-monitoring.jpg",
+  "ai-reliability-structured-testing": "/assets/images/projects/reliability-testing.jpg",
+};
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -41,6 +50,7 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
         <div className="work__grid">
           {caseStudies.slice(0, TILES.length).map((c, n) => {
             const t = TILES[n];
+            const photo = TILE_PHOTOS[c.slug] ?? c.image;
             return (
               <Link
                 key={c.slug}
@@ -48,9 +58,9 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
                 className={`work__tile work__tile--${t.area} case-tile`}
                 style={cssVars({ "--i": t.i })}
               >
-                {CASE_STUDY_IMAGES[c.slug] && (
+                {photo && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img className="case-tile__bg work__fade" src={CASE_STUDY_IMAGES[c.slug].src} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  <img className="case-tile__bg work__fade" src={photo} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 )}
                 <span className="case-tile__top work__fade">
                   <span className="case-tile__tag">{c.tag}</span>
@@ -68,7 +78,7 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
         </div>
       </div>
 
-      <Link href="/projects" className="work__more">
+      <Link href="/case-studies" className="work__more">
         <span>More case studies</span>
         <Arrow />
       </Link>

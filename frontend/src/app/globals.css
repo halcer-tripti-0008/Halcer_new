@@ -40,7 +40,9 @@
   box-sizing: border-box;
 }
 
-html {
+/* CSS smooth scrolling only where Lenis isn't running (admin pages, before Lenis starts):
+   Lenis moves the page itself every frame, and CSS smoothing on top of it would make it lag. */
+html:not(.lenis) {
   scroll-behavior: smooth;
 }
 

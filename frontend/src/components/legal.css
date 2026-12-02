@@ -1,0 +1,180 @@
+/* Legal pages (/terms, /privacy, /cookies). These styles used to live in the case study stylesheet; they are
+   kept here, scoped to .pj--legal, so the case study page redesign doesn't change the legal pages. */
+.pj.pj--legal {
+  --pj-blue: #0059b3;
+  background: #fff;
+  color: #0a0a0a;
+}
+.pj--legal .pj-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + clamp(56px, 9vh, 110px)) var(--pad) clamp(70px, 10vh, 120px);
+}
+.pj--legal .pj-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #6b6b6b;
+  font-size: 14px;
+  font-weight: 500;
+}
+.pj--legal .pj-crumb a {
+  color: var(--pj-blue);
+  text-decoration: none;
+}
+.pj--legal .pj-crumb a:hover {
+  color: #004080;
+}
+.pj--legal .pj-tag {
+  margin: 0 0 14px;
+  color: var(--pj-blue);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pj--legal .pj-title {
+  max-width: 20em;
+  margin: 0;
+  font: var(--head-weight) var(--h1-size) / var(--head-lh) var(--font-sans);
+  letter-spacing: var(--head-track);
+}
+.pj--legal .pj-summary {
+  max-width: 40em;
+  margin: clamp(18px, 2.4vw, 28px) 0 0;
+  color: #4a4a4a;
+  font-size: var(--lede-size);
+  line-height: var(--lede-lh);
+}
+/* body */
+.pj--legal .pj-body {
+  max-width: 44em;
+  color: #555;
+  font-size: var(--lede-size);
+  line-height: 1.7;
+}
+.pj--legal .pj-body section {
+  scroll-margin-top: calc(var(--nav-h) + 40px);
+}
+.pj--legal .pj-body section + section {
+  margin-top: clamp(34px, 4vw, 52px);
+}
+.pj--legal .pj-body h2 {
+  margin: 0 0 12px;
+  color: #0a0a0a;
+  font: 700 clamp(22px, 1.9vw, 30px) / 1.2 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.pj--legal .pj-body p {
+  margin: 0 0 1em;
+}
+.pj--legal .pj-body ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.pj--legal .pj-body li {
+  position: relative;
+  padding-left: 22px;
+}
+.pj--legal .pj-body li::first-letter {
+  text-transform: uppercase;
+}
+.pj--legal .pj-body ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pj-blue);
+}
+/* Legal pages (/terms, /privacy, /cookies): title block on the left, compact text on the right. */
+.pj--legal .pj-legal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  margin-top: clamp(8px, 1.5vw, 20px);
+}
+.pj--legal .pj-legal-head {
+  position: sticky;
+  top: calc(var(--nav-h) + 40px);
+}
+.pj--legal .pj-legal-head .pj-title {
+  margin-top: 0;
+  font-size: clamp(34px, 4vw, 60px);
+}
+.pj--legal .pj-legal-head .pj-summary {
+  margin-top: 14px;
+  max-width: 26em;
+  font-size: clamp(14px, 1.05vw, 17px);
+}
+.pj--legal .pj-legal-meta {
+  margin: 16px 0 0;
+  color: #6b6f76;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pj--legal .pj-legal {
+  max-width: none;
+  margin-top: 0;
+  font-size: clamp(14px, 0.98vw, 16px);
+  line-height: 1.6;
+}
+.pj--legal .pj-legal > p:first-child {
+  margin-bottom: 22px;
+}
+.pj--legal .pj-legal section + section {
+  margin-top: 24px;
+}
+.pj--legal .pj-legal h2 {
+  margin-bottom: 8px;
+  font-size: clamp(18px, 1.4vw, 22px);
+}
+.pj--legal .pj-legal p {
+  margin-bottom: 0.7em;
+}
+.pj--legal .pj-legal ul {
+  gap: 6px;
+  margin-bottom: 0.7em;
+}
+
+@media (max-width: 900px) {
+.pj--legal .pj-legal-layout {
+    grid-template-columns: 1fr;
+  }
+.pj--legal .pj-legal-head {
+    position: static;
+  }
+}
+
+.pj--legal .pj-legal__group {
+  margin-top: 12px;
+}
+.pj--legal .pj-legal__group h3 {
+  margin: 0 0 6px;
+  color: #0a0a0a;
+  font: 700 clamp(16px, 1.3vw, 20px) / 1.3 var(--font-sans);
+}
+.pj--legal .pj-legal-related {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #e4e6ea;
+  color: #6b6f76;
+  font-size: 14px;
+}
+.pj--legal .pj-legal-related a {
+  color: var(--pj-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.pj--legal .pj-legal-related a:hover {
+  text-decoration: underline;
+}
+.pj--legal .pj-wrap--legal {
+  padding-top: calc(var(--nav-h) + clamp(36px, 6vh, 64px));
+  padding-bottom: clamp(48px, 7vh, 80px);
+}

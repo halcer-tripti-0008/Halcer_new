@@ -13,6 +13,8 @@ interface Props {
   onChange: (value: string) => void;
   /** Called after an upload with the image's width ÷ height. */
   onSize?: (ratio: number) => void;
+  /** Called after an upload with the colour at the picture's top-left corner (its border), as #rrggbb. */
+  onColor?: (hex: string) => void;
   /** Upload only: no URL tab. */
   uploadOnly?: boolean;
   /** Client logo: value may be a file name in /assets/logos; previewed in one colour, as on the site. */
@@ -41,8 +43,26 @@ async function imageRatio(file: File): Promise<number | null> {
   }
 }
 
+/** Colour of the picture's top-left corner as #rrggbb (raster images only). */
+async function edgeColor(file: File): Promise<string | null> {
+  if (file.type === "image/svg+xml") return null;
+  try {
+    const bmp = await createImageBitmap(file);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.drawImage(bmp, Math.min(2, bmp.width - 1), Math.min(2, bmp.height - 1), 1, 1, 0, 0, 1, 1);
+    bmp.close();
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return null;
+  }
+}
+
 /** Image picker: upload a file (stored in the database) or, unless upload-only, type the image's address. */
-export function ImageField({ id, label, value, onChange, onSize, uploadOnly, logo, help, error, placeholder }: Props) {
+export function ImageField({ id, label, value, onChange, onSize, onColor, uploadOnly, logo, help, error, placeholder }: Props) {
   const [tab, setTab] = useState<"upload" | "url">(uploadOnly || !value || value.startsWith("/media/") ? "upload" : "url");
   const [busy, setBusy] = useState(false);
   const [uploadError, setUploadError] = useState("");
@@ -63,6 +83,7 @@ export function ImageField({ id, label, value, onChange, onSize, uploadOnly, log
     setBusy(true);
     try {
       const ratio = onSize ? await imageRatio(file) : null;
+      const color = onColor ? await edgeColor(file) : null;
       const body = new FormData();
       body.append("file", file);
       const res = await fetch("/admin/upload", { method: "POST", body });
@@ -70,6 +91,7 @@ export function ImageField({ id, label, value, onChange, onSize, uploadOnly, log
       if (!res.ok) throw new Error(json.error ?? "Upload failed. Please try again.");
       onChange(json.url);
       if (ratio && Number.isFinite(ratio)) onSize?.(Math.round(ratio * 1000) / 1000);
+      if (color) onColor?.(color);
     } catch (e) {
       setUploadError(e instanceof Error ? e.message : "Upload failed. Please try again.");
     } finally {

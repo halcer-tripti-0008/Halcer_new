@@ -1,10 +1,28 @@
-# Local MongoDB for development:  docker compose up -d
+# Local development.
+#   API only (MongoDB already running on this PC):   docker compose up --build api
+#   API + a MongoDB container:                        docker compose --profile db up --build
 services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # Reach MongoDB on the host PC from inside the container (override MONGODB_URI in .env if it's elsewhere).
+      MONGODB_URI: ${DOCKER_MONGODB_URI:-mongodb://host.docker.internal:27017}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./app:/srv/app # edits to the code reload the server
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
   mongo:
     image: mongo:7
+    profiles: ["db"]
     ports:
       - "27017:27017"
     volumes:
       - mongo-data:/data/db
+
 volumes:
   mongo-data:

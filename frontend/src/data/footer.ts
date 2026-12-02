@@ -21,18 +21,19 @@ export const FOOTER_HREFS: Record<string, string> = {
   Insights: "/insights",
   Career: "/careers",
   Articles: "/insights#recent", // the "Recent articles" section on the Insights page
-  "Case Studies": "/#work", // the "Our Case Studies" section on the home page
+  "Case Studies": "/case-studies",
   "Terms of use": "/terms",
   "Privacy policy": "/privacy",
   Cookies: "/cookies",
 };
 
-export const NAV_LINKS = ["Home", "About", "Services", "Insights", "Careers"] as const;
+export const NAV_LINKS = ["Home", "About", "Services", "Case Studies", "Insights", "Careers"] as const;
 
 export const NAV_HREFS: Record<(typeof NAV_LINKS)[number], string> = {
   Home: "/",
   About: "/about",
   Services: "/services",
+  "Case Studies": "/case-studies",
   Insights: "/insights",
   Careers: "/careers",
 };

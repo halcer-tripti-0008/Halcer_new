@@ -331,6 +331,7 @@ function FieldInput({ field: f, value, path, update, errors, domainOptions }: Fi
 
   if (f.type === "image") {
     const sizePath = f.sizeField ? [...path.slice(0, -1), f.sizeField] : null;
+    const colorPath = f.colorField ? [...path.slice(0, -1), f.colorField] : null;
     return (
       <ImageField
         id={id}
@@ -338,6 +339,7 @@ function FieldInput({ field: f, value, path, update, errors, domainOptions }: Fi
         value={v}
         onChange={(next) => update(path, next)}
         onSize={sizePath ? (ratio) => update(sizePath, String(ratio)) : undefined}
+        onColor={colorPath ? (hex) => update(colorPath, hex) : undefined}
         uploadOnly={f.uploadOnly}
         logo={f.logo}
         help={f.help}
