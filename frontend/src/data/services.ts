@@ -29,8 +29,8 @@ export const SERVICES: Service[] = [
     title: "AI & GenAI engineering",
     text: "LLM applications, retrieval, evaluation, MLOps, and AI product work — built against production outcomes, not a demo that expires.",
     bullets: ["LLM applications", "Retrieval & RAG", "Evaluation", "MLOps"],
-    image: `${IMG}/services-ai.jpg`,
-    focus: "50% 38%",
+    image: `${IMG}/services-ai-brain.jpg`,
+    focus: "50% 50%",
     tone: "white",
   },
   {
