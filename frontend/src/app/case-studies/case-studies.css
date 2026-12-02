@@ -557,6 +557,9 @@
 .cs-voice__img {
   aspect-ratio: 4 / 5;
 }
+.cs-voice__img img {
+  object-position: 65% 50%; /* keeps the hand and headset in view */
+}
 
 /* ---------- 5. FAQ ---------- */
 .cs-faq {

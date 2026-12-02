@@ -29,13 +29,13 @@ export const CS_STATEMENT = {
   },
 };
 
-export const CS_VOICE = { eyebrow: "Client voice", image: "/assets/images/hero/hero-poster.jpg" };
+export const CS_VOICE = { eyebrow: "Client voice", image: "/assets/images/projects/client-voice.jpg" };
 
 export const CS_FAQ = {
   eyebrow: "FAQ",
   title: "Questions, answered.",
   text: "What teams usually ask before we start working together.",
-  image: "/assets/images/services-ai.jpg",
+  image: "/assets/images/projects/faq.svg",
 };
 
 export const CS_CTA = {
