@@ -6,6 +6,7 @@ import { apiGet } from "./api";
 import { ARTICLES, getArticle as getBuiltInArticle, type Article } from "@/data/articles";
 import { DOMAINS, JOB_DETAILS, ROLES, getRole as getBuiltInRole, type Domain, type JobDetail, type Role } from "@/data/careers";
 import { CLIENTS, type Client } from "@/data/clients";
+import { CONTACT_DEFAULTS, type ContactInfo } from "@/data/contact";
 import { CASE_STUDIES, getCaseStudy as getBuiltInCaseStudy, type CaseStudy } from "@/data/projects";
 
 /** Article card (the list endpoint leaves out the body). */
@@ -69,4 +70,10 @@ export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
   const api = await apiGet<CaseStudy>(`/case-studies/${encodeURIComponent(slug)}`);
   if (api !== undefined) return api;
   return getBuiltInCaseStudy(slug) ?? null;
+}
+
+/** Contact page details: the ones saved in the admin panel, else the built-in ones. */
+export async function getContactInfo(): Promise<ContactInfo> {
+  const api = await apiGet<ContactInfo>("/contact-info");
+  return api ? { ...CONTACT_DEFAULTS, ...api } : CONTACT_DEFAULTS;
 }

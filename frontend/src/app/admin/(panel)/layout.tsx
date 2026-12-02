@@ -20,6 +20,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       const l = lists[i];
       return { href: `/admin/${c.key}`, label: c.label, icon: c.icon, count: l.ok ? l.data.length : undefined };
     }),
+    { href: "/admin/contact", label: "Contact details", icon: "contact" },
   ];
 
   return (

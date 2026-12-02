@@ -16,6 +16,7 @@ CLIENTS = "clients"
 DOMAINS = "job_domains"
 ARTICLES = "articles"
 CASE_STUDIES = "case_studies"  # "Our Case Studies" projects
+SITE_SETTINGS = "site_settings"  # one document per setting group, keyed by `key` (e.g. "contact")
 MEDIA_BUCKET = "media"  # uploaded images (GridFS: media.files + media.chunks)
 
 
@@ -69,5 +70,6 @@ def ensure_indexes(db: Database) -> None:
             db[name].create_index([("slug", ASCENDING)], unique=True)
             db[name].create_index([("is_published", ASCENDING), ("order", ASCENDING)])
         db[ARTICLES].create_index([("topic", ASCENDING)])
+        db[SITE_SETTINGS].create_index([("key", ASCENDING)], unique=True)
     except PyMongoError as exc:  # pragma: no cover - depends on a live server
         logger.error("Could not create MongoDB indexes: %s", exc)

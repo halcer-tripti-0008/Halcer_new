@@ -129,3 +129,41 @@ export async function reorderItems(collectionKey: string, slugs: string[]): Prom
   changed();
   return { ok: true };
 }
+
+/* ---------- contact page details ---------- */
+
+export interface ContactInput {
+  phone: string;
+  email: string;
+  address: string;
+  map_query: string;
+  socials: { discord: string; instagram: string; facebook: string; x: string; linkedin: string };
+}
+
+export async function saveContact(data: ContactInput): Promise<ActionResult> {
+  await requireAdmin();
+  const body = {
+    phone: String(data.phone ?? "").trim(),
+    email: String(data.email ?? "").trim(),
+    address: String(data.address ?? "").trim(),
+    map_query: String(data.map_query ?? "").trim(),
+    socials: {
+      discord: String(data.socials?.discord ?? "").trim(),
+      instagram: String(data.socials?.instagram ?? "").trim(),
+      facebook: String(data.socials?.facebook ?? "").trim(),
+      x: String(data.socials?.x ?? "").trim(),
+      linkedin: String(data.socials?.linkedin ?? "").trim(),
+    },
+  };
+  const res = await adminApi("PUT", "/contact", body);
+  if (!res.ok) {
+    if (!res.details?.length) return { ok: false, error: res.error };
+    const details = res.details.map((d) => ({
+      ...d,
+      message: d.field === "email" && /pattern|match/i.test(d.message) ? "Enter a valid email address." : friendly(d.message),
+    }));
+    return { ok: false, error: "Some details need attention.", details };
+  }
+  changed();
+  return { ok: true };
+}

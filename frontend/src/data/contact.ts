@@ -11,6 +11,48 @@ const MAP_QUERY =
   "Atulya IT Park, 618, Bhawarkua Main Rd, next to Crystal IT Park, Khandwa Naka, Indrapuri Colony, Indore, Madhya Pradesh 452001";
 export const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=17&output=embed`;
 
+/** The details the admin panel can edit (Contact details). These are the built-in values used until the team saves its own. */
+/** Footer "Visit us on" links. An empty address hides that icon. */
+export interface SocialLinks {
+  discord: string;
+  instagram: string;
+  facebook: string;
+  x: string;
+  linkedin: string;
+}
+
+/** Used until the team saves social links in the admin panel. */
+export const SOCIAL_DEFAULTS: SocialLinks = {
+  discord: "",
+  instagram: "",
+  facebook: "",
+  x: "",
+  linkedin: "https://www.linkedin.com/company/halcer/",
+};
+
+export interface ContactInfo {
+  phone: string;
+  email: string;
+  address: string;
+  /** What the map pins; empty means use the address. */
+  map_query: string;
+  /** Undefined/null until the team saves links: the footer then shows all icons without links. */
+  socials?: SocialLinks | null;
+}
+
+export const CONTACT_DEFAULTS: ContactInfo = {
+  phone: CONTACT_PHONE.label,
+  email: CONTACT_EMAIL,
+  address: CONTACT_ADDRESS,
+  map_query: MAP_QUERY,
+};
+
+/** `tel:` link for a phone number written any way (spaces, brackets, dashes). */
+export const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+export const mapSrc = (info: ContactInfo) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(info.map_query || info.address)}&z=17&output=embed`;
+
 export const INTERESTS = [
   "AI strategy",
   "GenAI engineering",

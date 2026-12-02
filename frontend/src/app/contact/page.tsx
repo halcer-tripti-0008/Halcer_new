@@ -4,7 +4,8 @@ import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
 import { PageEffects } from "@/components/PageEffects";
 import { SiteHeader } from "@/components/SiteHeader";
-import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, FAQ_LEAD, FAQS, MAP_SRC } from "@/data/contact";
+import { FAQ_LEAD, FAQS, mapSrc, phoneHref, type ContactInfo } from "@/data/contact";
+import { getContactInfo } from "@/lib/content";
 import { cssVars } from "@/lib/css";
 import "./contact.css";
 
@@ -19,12 +20,13 @@ const Icon = ({ children }: { children: React.ReactNode }) => (
   </svg>
 );
 
-const INFO = [
+/** The three contact blocks, filled with the details saved in the admin panel. */
+const infoBlocks = (c: ContactInfo) => [
   {
     title: "Call Us",
     text: "Speak to the team directly about a project, a partnership or an existing programme.",
-    label: CONTACT_PHONE.label,
-    href: CONTACT_PHONE.href,
+    label: c.phone,
+    href: phoneHref(c.phone),
     icon: (
       <Icon>
         <path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" />
@@ -34,7 +36,7 @@ const INFO = [
   {
     title: "Visit Us",
     text: "Drop by one of our offices. Let us know ahead of time and we will have a team member ready.",
-    label: CONTACT_ADDRESS,
+    label: c.address,
     href: "#map",
     icon: (
       <Icon>
@@ -46,8 +48,8 @@ const INFO = [
   {
     title: "Live Chat",
     text: "Prefer to write? Send us an email and we will reply within two working days.",
-    label: "Email us",
-    href: `mailto:${CONTACT_EMAIL}`,
+    label: c.email,
+    href: `mailto:${c.email}`,
     icon: (
       <Icon>
         <path d="M4 5.5h16v11H9.5L5 20.5v-4H4z" />
@@ -56,7 +58,9 @@ const INFO = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getContactInfo();
+  const INFO = infoBlocks(contact);
   return (
     <>
       <SiteHeader active={null} />
@@ -85,7 +89,7 @@ export default function ContactPage() {
         </section>
 
         <section className="ct-map reveal" id="map" aria-label="Map">
-          <iframe src={MAP_SRC} title="Halcer office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe src={mapSrc(contact)} title="Halcer office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </section>
 
         <section className="ct-faq" aria-labelledby="ct-faq-title">

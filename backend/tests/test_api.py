@@ -224,3 +224,28 @@ def test_svg_logo_is_served_with_a_script_blocking_policy(client, admin_headers)
     # other images don't need it
     png = client.post("/api/admin/media", files={"file": ("a.png", PNG, "image/png")}, headers=admin_headers).json()["url"]
     assert "content-security-policy" not in client.get(f"/api{png}").headers
+
+
+# ---------- contact page details ----------
+
+
+def test_contact_info_lifecycle(client, admin_headers):
+    assert client.get("/api/contact-info").status_code == 404  # nothing saved yet: the site uses its built-in details
+    assert client.get("/api/admin/contact").status_code == 401
+
+    details = {"phone": "+91 98765 43210", "email": "hello@halcer.com", "address": "Indore, India", "map_query": ""}
+    assert client.put("/api/admin/contact", json=details, headers=admin_headers).status_code == 200
+    assert client.get("/api/contact-info").json() == {**details, "socials": None}
+    assert client.get("/api/admin/contact", headers=admin_headers).json()["updated_at"]
+
+    bad = client.put("/api/admin/contact", json={**details, "email": "not-an-email"}, headers=admin_headers)
+    assert bad.status_code == 400
+
+
+def test_contact_social_links(client, admin_headers):
+    base = {"phone": "+91 98765 43210", "email": "hello@halcer.com", "address": "Indore, India"}
+    socials = {"discord": "", "instagram": "https://instagram.com/halcer", "facebook": "", "x": "https://x.com/halcer", "linkedin": "https://www.linkedin.com/company/halcer/"}
+    assert client.put("/api/admin/contact", json={**base, "socials": socials}, headers=admin_headers).status_code == 200
+    assert client.get("/api/contact-info").json()["socials"] == socials
+    bad = client.put("/api/admin/contact", json={**base, "socials": {"x": "javascript:alert(1)"}}, headers=admin_headers)
+    assert bad.status_code == 400
