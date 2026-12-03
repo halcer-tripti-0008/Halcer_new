@@ -659,3 +659,47 @@
     transition: none !important;
   }
 }
+
+/* Domain filter in use: chip above the roles, and the chosen domain card outlined */
+.cr-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--cr-line);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+.cr-active strong {
+  color: #fff;
+  font-weight: 600;
+}
+.cr-active button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cr-active button:hover,
+.cr-active button:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+.cr-domain.is-on {
+  border-color: var(--cr-blue);
+  box-shadow: 0 0 0 1px var(--cr-blue);
+}
+.cr-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}

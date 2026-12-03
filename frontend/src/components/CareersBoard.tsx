@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import {
+  CAREERS_EMAIL,
   CAREERS_HERO,
   DOMAINS_HEAD,
   LOCATIONS,
@@ -16,8 +17,12 @@ import {
 import { cssVars } from "@/lib/css";
 import { smoothScrollTo } from "@/lib/smoothScroll";
 
-type Filter = { q: string; practice: Practice | "all"; location: string };
-const EMPTY: Filter = { q: "", practice: "all", location: "any" };
+/**
+ * One structure for the whole page: practice (tabs) → domain (cards) → jobs. A domain filter also sets its
+ * practice, so the matching tab lights up; picking a tab clears the domain.
+ */
+type Filter = { q: string; practice: Practice | "all"; domain: string | "all"; location: string };
+const EMPTY: Filter = { q: "", practice: "all", domain: "all", location: "any" };
 
 const ICONS: Record<DomainIcon, ReactNode> = {
   monitor: <path d="M4 5h16v11H4zM9 20h6M12 16v4" />,
@@ -45,16 +50,30 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
   const [draft, setDraft] = useState<Filter>(EMPTY); // what the search form shows
   const [filter, setFilter] = useState<Filter>(EMPTY); // what the roles list applies
 
+  // Each job belongs to exactly one domain, and its practice comes from that domain, so a job can never show
+  // up under two different domains (even if a mismatched practice was entered in the admin panel).
+  const domainById = useMemo(() => new Map(domains.map((d) => [d.id, d])), [domains]);
+  const jobs = useMemo(
+    () =>
+      allRoles.map((r) => {
+        const d = domainById.get(r.domain);
+        return { ...r, practice: d?.practice ?? r.practice, domainTitle: d?.title ?? r.tag };
+      }),
+    [allRoles, domainById],
+  );
+
   const roles = useMemo(
     () =>
-      allRoles.filter(
+      jobs.filter(
         (r) =>
+          (filter.domain === "all" || r.domain === filter.domain) &&
           (filter.practice === "all" || r.practice === filter.practice) &&
           (filter.location === "any" || matches(r.location, filter.location)) &&
-          (!filter.q || matches(`${r.title} ${r.text} ${r.tag} ${r.tier}`, filter.q)),
+          (!filter.q || matches(`${r.title} ${r.text} ${r.tag} ${r.tier} ${r.domainTitle}`, filter.q)),
       ),
-    [filter, allRoles],
+    [filter, jobs],
   );
+  const activeDomain = filter.domain === "all" ? null : domainById.get(filter.domain);
 
   const scrollToRoles = () => {
     const roles = document.getElementById("open-roles");
@@ -104,10 +123,10 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
             </span>
           </label>
           <label className="cr-field">
-            <span>Practice domain</span>
+            <span>Practice</span>
             <select
               value={draft.practice}
-              onChange={(e) => setDraft({ ...draft, practice: e.target.value as Filter["practice"] })}
+              onChange={(e) => setDraft({ ...draft, practice: e.target.value as Filter["practice"], domain: "all" })}
             >
               <option value="all">All practices</option>
               {PRACTICES.map((p) => (
@@ -162,10 +181,15 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
         </header>
         <ul className="cr-domain-grid">
           {domains.map((d, i) => {
-            const count = allRoles.filter((r) => r.domain === d.id).length;
+            const count = jobs.filter((r) => r.domain === d.id).length;
             return (
               <li key={d.id} className="reveal" style={cssVars({ "--d": i % 4 })}>
-                <button type="button" className="cr-domain" onClick={() => apply({ ...EMPTY, practice: d.practice })}>
+                <button
+                  type="button"
+                  className={`cr-domain${filter.domain === d.id ? " is-on" : ""}`}
+                  aria-pressed={filter.domain === d.id}
+                  onClick={() => apply({ ...EMPTY, practice: d.practice, domain: d.id })}
+                >
                   <span className="cr-domain__icon">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       {ICONS[d.icon]}
@@ -176,7 +200,7 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
                     {count ? `${String(count).padStart(2, "0")} open position${count > 1 ? "s" : ""}` : "Open applications welcome"}
                   </span>
                   <span className="cr-domain__foot">
-                    Explore roles <Arrow />
+                    {count ? "Explore roles" : "See how to apply"} <Arrow />
                   </span>
                 </button>
               </li>
@@ -194,26 +218,38 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
             <p>{ROLES_HEAD.text}</p>
           </div>
           <div className="cr-tabs" role="group" aria-label="Filter roles by practice">
-            {[{ id: "all" as const, tab: `All roles (${allRoles.length})` }, ...PRACTICES].map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className={filter.practice === p.id ? "is-on" : undefined}
-                aria-pressed={filter.practice === p.id}
-                onClick={() => apply({ ...filter, practice: p.id }, false)}
-              >
-                {p.tab}
-              </button>
-            ))}
+            {[{ id: "all" as const, tab: "All roles" }, ...PRACTICES].map((p) => {
+              const n = p.id === "all" ? jobs.length : jobs.filter((r) => r.practice === p.id).length;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={filter.practice === p.id ? "is-on" : undefined}
+                  aria-pressed={filter.practice === p.id}
+                  onClick={() => apply({ ...filter, practice: p.id, domain: "all" }, false)}
+                >
+                  {p.tab} ({n})
+                </button>
+              );
+            })}
           </div>
         </header>
+
+        {activeDomain && (
+          <p className="cr-active">
+            Showing <strong>{activeDomain.title}</strong>
+            <button type="button" onClick={() => apply({ ...filter, domain: "all" }, false)} aria-label="Show all domains">
+              ✕
+            </button>
+          </p>
+        )}
 
         {roles.length ? (
           <ul className="cr-role-grid" aria-live="polite">
             {roles.map((r) => (
               <li key={r.title} className="cr-role">
                 <div className="cr-role__top">
-                  <span className="cr-role__tag">{r.tag}</span>
+                  <span className="cr-role__tag">{r.domainTitle}</span>
                   <span className="cr-role__posted">{r.posted}</span>
                 </div>
                 <h3>{r.title}</h3>
@@ -244,10 +280,24 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
           </ul>
         ) : (
           <div className="cr-empty" aria-live="polite">
-            <p>No open roles match this search yet.</p>
-            <button type="button" className="cr-link" onClick={() => apply(EMPTY, false)}>
-              Clear filters
-            </button>
+            <p>
+              {activeDomain
+                ? `No open roles in ${activeDomain.title} yet. We still welcome applications from people who want to work in it.`
+                : "No open roles match this search yet."}
+            </p>
+            <div className="cr-empty__actions">
+              {activeDomain && (
+                <a
+                  className="cr-btn cr-btn--small"
+                  href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Open application: ${activeDomain.title}`)}`}
+                >
+                  Send an open application <Arrow />
+                </a>
+              )}
+              <button type="button" className="cr-link" onClick={() => apply(EMPTY, false)}>
+                See all roles
+              </button>
+            </div>
           </div>
         )}
 
