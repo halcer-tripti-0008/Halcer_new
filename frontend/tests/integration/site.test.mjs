@@ -6,12 +6,17 @@ import { describe, test } from "node:test";
 
 const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
 const ORIGIN = new URL(BASE).origin;
+// Against localhost each request gets its own fake visitor IP, so one test's rate limit doesn't affect the next.
+// Cloudflare refuses requests that forge cf-connecting-ip (error 1000), so against the live site every request
+// comes from your real IP: the rate limit then kicks in part-way, and 429 also counts as a correct refusal.
+const LIVE = !["localhost", "127.0.0.1"].includes(new URL(BASE).hostname);
 let ipCounter = 0;
-/** A fresh fake client IP per test, so the per-IP rate limit of one test doesn't affect the next. */
 const ip = () => `198.51.100.${(ipCounter++ % 250) + 1}`;
+/** The status a refusal should have; against the live site a rate-limit 429 is an equally valid refusal. */
+const refused = (status, expected) => status === expected || (LIVE && status === 429);
 const get = (path, init = {}) => fetch(BASE + path, { redirect: "manual", ...init });
 const post = (path, body, headers = {}) =>
-  fetch(BASE + path, { method: "POST", redirect: "manual", body, headers: { "cf-connecting-ip": ip(), ...headers } });
+  fetch(BASE + path, { method: "POST", redirect: "manual", body, headers: { ...(LIVE ? {} : { "cf-connecting-ip": ip() }), ...headers } });
 const json = (o) => JSON.stringify(o);
 
 describe("pages", () => {
@@ -56,7 +61,10 @@ describe("security headers and redirects", () => {
     }
   });
   test("plain http is redirected to https", async () => {
-    const r = await get("/about", { headers: { "x-forwarded-proto": "http" } });
+    // Live: a real http:// request (Cloudflare overwrites a forged X-Forwarded-Proto). Local: simulate the proxy header.
+    const r = LIVE
+      ? await fetch(BASE.replace(/^https:/, "http:") + "/about", { redirect: "manual" })
+      : await get("/about", { headers: { "x-forwarded-proto": "http" } });
     assert.equal(r.status, 308);
     assert.match(r.headers.get("location"), /^https:\/\/[^/]+\/about$/);
   });
@@ -79,25 +87,36 @@ describe("/api/contact attack and edge cases", () => {
     assert.equal((await post("/api/contact", json({}), { origin: "https://evil.example", "content-type": "application/json" })).status, 403);
   });
   test("refuses text/plain and form posts (the cross-site form trick)", async () => {
-    assert.equal((await post("/api/contact", json({}), { origin: ORIGIN, "content-type": "text/plain" })).status, 415);
-    assert.equal((await post("/api/contact", "name=x", { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded" })).status, 415);
+    for (const [body, ct] of [[json({}), "text/plain"], ["name=x", "application/x-www-form-urlencoded"]]) {
+      const r = await post("/api/contact", body, { origin: ORIGIN, "content-type": ct });
+      assert.ok(refused(r.status, 415), `${ct} -> ${r.status}`);
+    }
   });
   test("malformed bodies get 400, never 500", async () => {
     for (const body of ["null", "[]", "1", '"x"', "{bad", "[".repeat(100_000)]) {
       const r = await post("/api/contact", body, sameSite);
-      assert.equal(r.status, 400, body.slice(0, 10));
+      assert.ok(refused(r.status, 400), `${body.slice(0, 10)} -> ${r.status}`);
     }
   });
   test("invalid names and emails get 400", async () => {
     for (const body of [{ name: "   ", email: "a@b.co" }, { name: "QA", email: "a@b" }, { name: "QA", email: "a@b.co\r\nBcc: x@y.co" }, { name: 1, email: "a@b.co" }]) {
-      assert.equal((await post("/api/contact", json(body), sameSite)).status, 400, json(body));
+      const r = await post("/api/contact", json(body), sameSite);
+      assert.ok(refused(r.status, 400), `${json(body)} -> ${r.status}`);
     }
   });
   test("honeypot posts are accepted silently and sent nowhere", async () => {
     const r = await post("/api/contact", json({ website: "spam", name: "", email: "" }), sameSite);
-    assert.equal(r.status, 200);
+    assert.ok(refused(r.status, 200), String(r.status));
   });
-  test("rate limit: the sixth post in a burst from one visitor gets 429", async () => {
+  test("rate limit: a burst from one visitor is cut off with 429", async () => {
+    if (LIVE) {
+      // Live: earlier tests already used this IP's allowance; a further burst must hit the limit.
+      const codes = [];
+      for (let i = 0; i < 8; i++) codes.push((await post("/api/contact", "null", sameSite)).status);
+      assert.ok(codes.includes(429), `no 429 in ${codes}`);
+      assert.ok(codes.every((c) => c === 400 || c === 429), String(codes));
+      return;
+    }
     // A visitor id unique to this run: the server remembers earlier runs' requests for the rest of the window.
     const headers = { ...sameSite, "cf-connecting-ip": `2001:db8::${Date.now().toString(16).slice(-4)}` };
     const codes = [];
@@ -123,15 +142,21 @@ describe("/api/apply attack and edge cases", () => {
   });
   test("refuses a program renamed to .pdf", async () => {
     const r = await post("/api/apply", form(valid, { name: "cv.pdf", bytes: new TextEncoder().encode("MZ\x90 fake program") }), { origin: ORIGIN });
-    assert.equal(r.status, 400);
-    assert.match((await r.json()).error, /real PDF/);
+    assert.ok(refused(r.status, 400), String(r.status));
+    if (r.status === 400) assert.match((await r.json()).error, /real PDF/);
   });
   test("refuses wrong types, empty and oversized files, unknown roles", async () => {
     const o = { origin: ORIGIN };
-    assert.equal((await post("/api/apply", form(valid, { name: "cv.exe", bytes: new Uint8Array([1]) }), o)).status, 400);
-    assert.equal((await post("/api/apply", form(valid), o)).status, 400);
-    assert.equal((await post("/api/apply", form(valid, { name: "cv.pdf", bytes: new Uint8Array(4 * 1024 * 1024 + 1) }), o)).status, 400);
-    assert.equal((await post("/api/apply", form({ ...valid, role: "nope" }), o)).status, 400);
+    const cases = [
+      form(valid, { name: "cv.exe", bytes: new Uint8Array([1]) }),
+      form(valid),
+      form(valid, { name: "cv.pdf", bytes: new Uint8Array(4 * 1024 * 1024 + 1) }),
+      form({ ...valid, role: "nope" }),
+    ];
+    for (const [i, body] of cases.entries()) {
+      const r = await post("/api/apply", body, o);
+      assert.ok(refused(r.status, 400), `case ${i} -> ${r.status}`);
+    }
   });
 });
 
