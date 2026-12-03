@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cursor } from "@/components/Cursor";
@@ -16,8 +17,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const page = getServicePage((await params).slug);
-  return page ? { title: `${page.name} — Halcer Services`, description: page.lede } : {};
+  const { slug } = await params;
+  const page = getServicePage(slug);
+  return page ? withSeo(`/services/${slug}`, { title: `${page.name} — Halcer Services`, description: page.lede }) : {};
 }
 
 const Arrow = () => (
@@ -43,7 +45,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <i />
           </div>
           <nav className="sd-crumb reveal" aria-label="Breadcrumb">
-            <Link href="/services">Services</Link>
+            <Link prefetch={false} href="/services">Services</Link>
             <span aria-hidden="true">/</span>
             <span>{page.name}</span>
           </nav>
@@ -53,7 +55,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <p className="sd-hero__lede reveal" style={cssVars({ "--d": 2 })}>
             {page.lede}
           </p>
-          <Link href="/contact" className="sv-cta reveal" style={cssVars({ "--d": 3 })} data-magnetic>
+          <Link prefetch={false} href="/contact" className="sv-cta reveal" style={cssVars({ "--d": 3 })} data-magnetic>
             Speak with a specialist
           </Link>
           <dl className="sd-meta reveal" style={cssVars({ "--d": 4 })}>
@@ -165,14 +167,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 These rarely travel <em>alone.</em>
               </h2>
             </div>
-            <Link href="/services" className="sd-all">
+            <Link prefetch={false} href="/services" className="sd-all">
               All services <Arrow />
             </Link>
           </header>
           <ul className="sd-others">
             {others.map((o, i) => (
               <li key={o.id} className="reveal" style={cssVars({ "--d": i })}>
-                <Link href={`/services/${o.id}`}>
+                <Link prefetch={false} href={`/services/${o.id}`}>
                   <h3>{o.title}</h3>
                   <p>{o.text}</p>
                   <span>

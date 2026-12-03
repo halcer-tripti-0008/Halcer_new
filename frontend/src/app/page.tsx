@@ -9,6 +9,14 @@ import { Who } from "@/components/Who";
 import { WhyHalcer } from "@/components/WhyHalcer";
 import { Work } from "@/components/Work";
 import { getCaseStudies, getClients } from "@/lib/content";
+import { withSeo } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = withSeo("/", {
+  title: "Halcer | AI & GenAI Engineering, Software, Cloud and Data Services",
+  description:
+    "Halcer designs, builds and runs enterprise AI and GenAI systems: LLM applications, AI agents, RAG, cloud, data and security. Talk to a specialist.",
+});
 
 export default async function HomePage() {
   const [clients, caseStudies] = await Promise.all([getClients(), getCaseStudies()]);

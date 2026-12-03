@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -17,8 +18,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const article = await getArticle((await params).slug);
-  return article ? { title: `${article.title} — Halcer Insights`, description: article.summary } : {};
+  const { slug } = await params;
+  const article = await getArticle(slug);
+  return article ? withSeo(`/insights/${slug}`, { title: `${article.title} — Halcer Insights`, description: article.summary }) : {};
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,7 +35,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <main className="insights ar">
         <article className="ar-wrap">
           <nav className="ar-crumb reveal" aria-label="Breadcrumb" style={cssVars({ "--d": 0 })}>
-            <Link href="/insights">Insights</Link>
+            <Link prefetch={false} href="/insights">Insights</Link>
             <span aria-hidden="true">/</span>
             <span>{article.topic}</span>
           </nav>
@@ -91,7 +93,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {article.date} · {article.read} read
                 </p>
               </div>
-              <Link href="/insights" className="ar-back">
+              <Link prefetch={false} href="/insights" className="ar-back">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19 12H6M11 6l-6 6 6 6" />
                 </svg>
@@ -107,7 +109,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <p className="ar-latest__eyebrow">Blog and articles</p>
               <h2 id="ar-latest-title">Latest insights and trends</h2>
             </div>
-            <Link href="/insights" className="ar-latest__all">
+            <Link prefetch={false} href="/insights" className="ar-latest__all">
               View all articles
             </Link>
           </div>

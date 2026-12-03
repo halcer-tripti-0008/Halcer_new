@@ -235,7 +235,7 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
                 </p>
                 <div className="cr-role__foot">
                   <span>{r.tier}</span>
-                  <Link className="cr-btn cr-btn--small" href={`/careers/${r.slug}`}>
+                  <Link prefetch={false} className="cr-btn cr-btn--small" href={`/careers/${r.slug}`}>
                     View &amp; apply <Arrow />
                   </Link>
                 </div>

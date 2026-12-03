@@ -21,6 +21,9 @@
       "service": "halcer-new"
     }
   ],
+  // Keep variables set in the Cloudflare dashboard on every deploy (without this, a deploy replaces them).
+  // Store keys such as RESEND_API_KEY and HALCER_ADMIN_KEY as encrypted secrets, not plain variables.
+  "keep_vars": true,
   "observability": {
     "enabled": true
   }

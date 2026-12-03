@@ -15,7 +15,7 @@ export default async function NewItemPage({ params }: { params: Promise<{ collec
       <header className="adm-head">
         <div>
           <nav className="adm-crumb">
-            <Link href={`/admin/${c.key}`}>{c.label}</Link> / New
+            <Link prefetch={false} href={`/admin/${c.key}`}>{c.label}</Link> / New
           </nav>
           <h1>New {c.singular}</h1>
         </div>

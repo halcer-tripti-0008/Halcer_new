@@ -27,7 +27,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <Toaster>
       <div className="adm-shell">
         <aside className="adm-side">
-          <Link href="/admin" className="adm-brand">
+          <Link prefetch={false} href="/admin" className="adm-brand">
             <BrandMark className="adm-brand__mark" />
             <span>Halcer</span>
             <em>Admin</em>

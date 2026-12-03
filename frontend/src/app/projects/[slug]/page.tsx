@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudiesMotion } from "@/components/case-studies/CaseStudiesMotion";
@@ -17,8 +18,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const c = await getCaseStudy((await params).slug);
-  return c ? { title: `${c.title} — Halcer case study`, description: c.summary } : {};
+  const { slug } = await params;
+  const c = await getCaseStudy(slug);
+  return c ? withSeo(`/projects/${slug}`, { title: `${c.title} — Halcer case study`, description: c.summary }) : {};
 }
 
 const Arrow = () => (
@@ -153,9 +155,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <span className="pj-deco pj-deco--block" aria-hidden="true" />
           <div className="pj-top__text">
             <nav className="pj-crumb reveal" aria-label="Breadcrumb" style={cssVars({ "--d": 0 })}>
-              <Link href="/">Home</Link>
+              <Link prefetch={false} href="/">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/case-studies">Case Studies</Link>
+              <Link prefetch={false} href="/case-studies">Case Studies</Link>
               <span aria-hidden="true">/</span>
               <span>Case study {num}</span>
             </nav>
@@ -289,7 +291,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               const oi = o.image ? { src: o.image, bg: o.bg || "#0a0a0a" } : null;
               return (
                 <li key={o.slug} data-cs-in style={cssVars({ "--d": i })}>
-                  <Link href={`/projects/${o.slug}`} className="pj-card">
+                  <Link prefetch={false} href={`/projects/${o.slug}`} className="pj-card">
                     <span className="pj-card__img" style={oi ? { background: oi.bg } : undefined}>
                       {oi ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -309,14 +311,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               );
             })}
           </ul>
-          <Link href="/case-studies" className="pj-all" data-cs-in>
+          <Link prefetch={false} href="/case-studies" className="pj-all" data-cs-in>
             All Case Studies <Arrow />
           </Link>
         </section>
 
         <section className="pj-cta" data-cs-in>
           <p>Facing a similar problem with your AI systems?</p>
-          <Link href="/contact" className="pj-cta__btn">
+          <Link prefetch={false} href="/contact" className="pj-cta__btn">
             Talk to us <Arrow />
           </Link>
         </section>

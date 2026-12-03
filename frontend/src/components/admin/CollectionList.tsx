@@ -111,7 +111,7 @@ export function CollectionList({ collection, label, singular, labels, hasThumbs,
     return (
       <div className="adm-card adm-empty">
         <p>No {label.toLowerCase()} yet.</p>
-        <Link href={`/admin/${collection}/new`} className="adm-btn adm-btn--primary">
+        <Link prefetch={false} href={`/admin/${collection}/new`} className="adm-btn adm-btn--primary">
           <Icon name="plus" /> Add the first {singular}
         </Link>
       </div>
@@ -200,7 +200,7 @@ export function CollectionList({ collection, label, singular, labels, hasThumbs,
                       ))}
                   </span>
                 )}
-                <Link href={`/admin/${collection}/${row.slug}`} className="adm-row__main" draggable={false}>
+                <Link prefetch={false} href={`/admin/${collection}/${row.slug}`} className="adm-row__main" draggable={false}>
                   <span className="adm-row__title">{row.title}</span>
                   <span className="adm-row__sub">{row.subtitle}</span>
                 </Link>
@@ -211,7 +211,7 @@ export function CollectionList({ collection, label, singular, labels, hasThumbs,
                   <span className={`adm-row__state${row.visible ? " is-on" : ""}`}>{row.visible ? labels[0] : labels[1]}</span>
                 </label>
 
-                <Link href={`/admin/${collection}/${row.slug}`} className="adm-btn adm-btn--small" draggable={false}>
+                <Link prefetch={false} href={`/admin/${collection}/${row.slug}`} className="adm-btn adm-btn--small" draggable={false}>
                   Edit
                 </Link>
                 <RowMenu

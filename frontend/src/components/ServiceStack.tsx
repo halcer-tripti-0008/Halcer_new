@@ -88,7 +88,7 @@ export function ServiceStack() {
               <div className="sx__body">
                 <p>{s.text}</p>
                 <p className="sx__bullets">{s.bullets.join(" • ")}</p>
-                <Link href={`/services/${s.id}`} className="sx__more">
+                <Link prefetch={false} href={`/services/${s.id}`} className="sx__more">
                   Explore this service
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h13M13 6l6 6-6 6" />

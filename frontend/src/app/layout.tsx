@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { CONTACT_EMAIL, SOCIAL_DEFAULTS } from "@/data/contact";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Halcer | AI & GenAI Engineering, Software, Cloud and Data Services",
   description:
     "Halcer designs, builds and runs enterprise AI and GenAI systems: LLM applications, AI agents, RAG, cloud, data and security. Talk to a specialist.",
+};
+
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.png`,
+  email: CONTACT_EMAIL,
+  sameAs: [SOCIAL_DEFAULTS.linkedin],
 };
 
 export const viewport: Viewport = {
@@ -28,6 +41,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          // Organization details for search engines (static, no user input).
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }}
+        />
         <SmoothScroll />
         {children}
       </body>

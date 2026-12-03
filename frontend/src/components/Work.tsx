@@ -52,7 +52,7 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
             const t = TILES[n];
             const photo = TILE_PHOTOS[c.slug] ?? c.image;
             return (
-              <Link
+              <Link prefetch={false}
                 key={c.slug}
                 href={`/projects/${c.slug}`}
                 className={`work__tile work__tile--${t.area} case-tile`}
@@ -78,7 +78,7 @@ export function Work({ caseStudies }: { caseStudies: CaseStudyCard[] }) {
         </div>
       </div>
 
-      <Link href="/case-studies" className="work__more">
+      <Link prefetch={false} href="/case-studies" className="work__more">
         <span>More case studies</span>
         <Arrow />
       </Link>

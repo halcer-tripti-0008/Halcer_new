@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
@@ -11,11 +12,11 @@ import { getClients } from "@/lib/content";
 import { cssVars } from "@/lib/css";
 import "./services.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/services", {
   title: "AI & GenAI Engineering Services | Halcer",
   description:
     "Halcer's AI and GenAI services: AI engineering, software and platforms, cloud, data and security, and digital delivery, composed as one practice. Talk to a specialist.",
-};
+});
 
 export default async function ServicesPage() {
   const h = SERVICES_HERO;
@@ -37,7 +38,7 @@ export default async function ServicesPage() {
             <p className="reveal" style={cssVars({ "--d": 1 })}>
               {h.lede}
             </p>
-            <Link href="/contact" className="sv-cta reveal" style={cssVars({ "--d": 2 })} data-magnetic>
+            <Link prefetch={false} href="/contact" className="sv-cta reveal" style={cssVars({ "--d": 2 })} data-magnetic>
               {h.cta}
             </Link>
           </div>
@@ -98,7 +99,7 @@ export default async function ServicesPage() {
                 style: cssVars({ "--d": 1, "--photo": `url(${SERVICES_FOOT.team.image})` }),
               },
             ].map((t) => (
-              <Link key={t.title} href={t.href} className={`sv-tile ${t.cls} reveal`} style={t.style}>
+              <Link prefetch={false} key={t.title} href={t.href} className={`sv-tile ${t.cls} reveal`} style={t.style}>
                 <span className="sv-tile__row">
                   <span className="sv-tile__title">{t.title}</span>
                   <span className="sv-tile__go" aria-hidden="true">

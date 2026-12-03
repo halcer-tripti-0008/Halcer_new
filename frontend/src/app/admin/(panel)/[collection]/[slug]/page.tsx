@@ -29,7 +29,7 @@ export default async function EditItemPage({
       <header className="adm-head">
         <div>
           <nav className="adm-crumb">
-            <Link href={`/admin/${c.key}`}>{c.label}</Link> / Edit
+            <Link prefetch={false} href={`/admin/${c.key}`}>{c.label}</Link> / Edit
           </nav>
           <h1>{res.ok ? String(res.data[c.titleField] || slug) : slug}</h1>
           {res.ok && res.data.updated_at && <p className="adm-muted">Last changed {formatWhen(String(res.data.updated_at))}</p>}

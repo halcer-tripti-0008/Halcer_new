@@ -107,7 +107,7 @@ function WhyRow({ cards, variant, firstIndex }: { cards: WhyCard[]; variant: "3"
             onPointerEnter={() => setActive(i)}
             onFocus={() => setActive(i)}
           >
-            <Link className="why__link" href={card.href} aria-label={card.label} />
+            <Link prefetch={false} className="why__link" href={card.href} aria-label={card.label} />
             <svg className="why__icon" viewBox="0 0 24 24" aria-hidden="true">
               {card.icon}
             </svg>

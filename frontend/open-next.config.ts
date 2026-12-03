@@ -1,9 +1,16 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
-// Default OpenNext setup for Cloudflare Workers. The site's pages are pre-rendered at build time and served
-// as static assets, so no R2 incremental cache is needed (add one here if pages start using revalidation).
+// Pages are pre-rendered at build time and served from Workers static assets, so a visit costs almost no Worker
+// CPU (the Free plan allows 10 ms per request; rendering pages on every request ran over it and caused 500/1102
+// errors). Cache interception answers from that cache before Next.js loads.
+// Trade-off: this cache is read-only. Content changed in the admin panel appears on the site after the next
+// deploy, not within a minute. For live updates, switch to the R2 incremental cache (needs an R2 bucket binding).
 export default {
-  ...defineCloudflareConfig({}),
+  ...defineCloudflareConfig({
+    incrementalCache: staticAssetsIncrementalCache,
+    enableCacheInterception: true,
+  }),
   // `npm run build` runs the OpenNext build (so Cloudflare's default build command works); OpenNext itself
   // must then call Next.js directly, not `npm run build`, or it would call itself in a loop.
   buildCommand: "npx next build",

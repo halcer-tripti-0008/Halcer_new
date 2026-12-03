@@ -27,7 +27,7 @@ export function Button({ label, iconPath, variant, small, href = "#" }: ButtonPr
     .join(" ");
 
   return (
-    <Link className={classes} href={href} data-magnetic onPointerEnter={onEnter}>
+    <Link prefetch={false} className={classes} href={href} data-magnetic onPointerEnter={onEnter}>
       <span className="btn__fill" aria-hidden="true" />
       <span className="btn__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">

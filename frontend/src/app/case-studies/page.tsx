@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { CaseStudiesMotion } from "@/components/case-studies/CaseStudiesMotion";
 import { CsFaq } from "@/components/case-studies/CsFaq";
@@ -13,11 +14,11 @@ import { getCaseStudies } from "@/lib/content";
 import { cssVars } from "@/lib/css";
 import "./case-studies.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/case-studies", {
   title: "Case Studies | Halcer AI Engineering Projects",
   description:
     "Halcer case studies: LLM evaluation, AI data quality, prompt engineering, trace review, quality monitoring and AI reliability testing.",
-};
+});
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -89,7 +90,7 @@ export default async function CaseStudiesPage() {
               return (
                 <li key={c.slug} className="cs-case">
                   <span className="cs-rule" data-cs-in aria-hidden="true" />
-                  <Link href={`/projects/${c.slug}`} className="cs-case__link">
+                  <Link prefetch={false} href={`/projects/${c.slug}`} className="cs-case__link">
                     <span className="cs-img cs-case__img" data-cs-in style={img ? { background: img.bg } : undefined}>
                       {img ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -218,7 +219,7 @@ export default async function CaseStudiesPage() {
               <Mask d={1}>{CS_CTA.title[1]}</Mask>
             </h2>
             <div className="cs-cta__row cs-fade" data-cs-in style={cssVars({ "--d": 2 })}>
-              <Link className="cs-cta__btn" href="/contact">
+              <Link prefetch={false} className="cs-cta__btn" href="/contact">
                 {CS_CTA.cta} <Arrow />
               </Link>
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

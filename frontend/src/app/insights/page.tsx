@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
@@ -9,10 +10,10 @@ import { DESK, INSIGHTS_HERO, LEAD_STORY, OUTLOOK } from "@/data/insights";
 import { getArticles } from "@/lib/content";
 import "./insights.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/insights", {
   title: "Insights — Halcer",
   description: "Client stories and industry briefs from AI and GenAI programmes that have to ship.",
-};
+});
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -35,7 +36,7 @@ export default async function InsightsPage() {
           <h1 className="sr-only">{INSIGHTS_HERO.title}</h1>
           {/* Featured story: large photo card with the text over it */}
           {lead && (
-            <Link href={`/insights/${lead.slug}`} className="in-featured reveal">
+            <Link prefetch={false} href={`/insights/${lead.slug}`} className="in-featured reveal">
               <span className="in-featured__bg" style={{ backgroundImage: `url(${lead.image})` }} aria-hidden="true" />
               {video && (
                 <video

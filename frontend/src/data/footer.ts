@@ -6,7 +6,7 @@ export interface FooterColumn {
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Navigation",
-    links: ["Homepage", "Overview", "Case Studies"],
+    links: ["Homepage", "Case Studies", "Contact"],
   },
   { title: "Company", links: ["About us", "Services", "Insights", "Career", "Articles"] },
   { title: "Legal", links: ["Terms of use", "Privacy policy", "Cookies"] },
@@ -15,7 +15,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 /** Footer links that go somewhere; every other footer link is still a placeholder ("#"). */
 export const FOOTER_HREFS: Record<string, string> = {
   Homepage: "/",
-  Overview: "/about",
+  Contact: "/contact",
   "About us": "/about",
   Services: "/services",
   Insights: "/insights",

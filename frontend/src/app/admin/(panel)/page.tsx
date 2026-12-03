@@ -31,7 +31,7 @@ export default async function AdminDashboard() {
         </div>
         <div className="adm-head__actions">
           {QUICK.map((c) => (
-            <Link key={c.key} href={`/admin/${c.key}/new`} className="adm-btn">
+            <Link prefetch={false} key={c.key} href={`/admin/${c.key}/new`} className="adm-btn">
               <Icon name="plus" /> New {c.singular}
             </Link>
           ))}
@@ -47,7 +47,7 @@ export default async function AdminDashboard() {
           const hidden = l.ok ? l.data.filter((x) => x[c.visibleField] === false).length : 0;
           return (
             <li key={c.key}>
-              <Link href={`/admin/${c.key}`} className="adm-stat">
+              <Link prefetch={false} href={`/admin/${c.key}`} className="adm-stat">
                 <span className="adm-stat__top">
                   <span className="adm-stat__icon">
                     <Icon name={c.icon} />
@@ -87,7 +87,7 @@ export default async function AdminDashboard() {
                 <span className="adm-recent__icon">
                   <Icon name={c.icon} />
                 </span>
-                <Link href={`/admin/${c.key}/${item.slug}`} className="adm-recent__title">
+                <Link prefetch={false} href={`/admin/${c.key}/${item.slug}`} className="adm-recent__title">
                   {String(item[c.titleField] ?? item.slug)}
                 </Link>
                 <span className="adm-recent__kind">{c.singular}</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { CareersBoard } from "@/components/CareersBoard";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
@@ -9,11 +10,11 @@ import { getCareers } from "@/lib/content";
 import { cssVars } from "@/lib/css";
 import "./careers.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/careers", {
   title: "Careers at Halcer | AI, GenAI & Platform Engineering Jobs",
   description:
     "Join Halcer: engineering and leadership roles across AI & GenAI, platform engineering, cloud and delivery. See open roles and apply.",
-};
+});
 
 export default async function CareersPage() {
   const { domains, roles } = await getCareers();

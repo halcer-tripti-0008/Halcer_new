@@ -19,7 +19,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
             aria-label="Breadcrumb"
             style={cssVars({ "--d": 0 })}
           >
-            <Link href="/">Home</Link>
+            <Link prefetch={false} href="/">Home</Link>
             <span aria-hidden="true">/</span>
             <span>{doc.title}</span>
           </nav>
@@ -82,7 +82,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
               {doc.related.map((r, i) => (
                 <span key={r.href}>
                   {i > 0 && " · "}
-                  <Link href={r.href}>{r.label}</Link>
+                  <Link prefetch={false} href={r.href}>{r.label}</Link>
                 </span>
               ))}
             </p>

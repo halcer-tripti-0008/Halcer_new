@@ -31,7 +31,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
           <h1>{c.label}</h1>
           <p className="adm-muted">{c.description}</p>
         </div>
-        <Link href={`/admin/${c.key}/new`} className="adm-btn adm-btn--primary">
+        <Link prefetch={false} href={`/admin/${c.key}/new`} className="adm-btn adm-btn--primary">
           <Icon name="plus" /> New {c.singular}
         </Link>
       </header>

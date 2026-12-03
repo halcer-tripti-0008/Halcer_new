@@ -123,7 +123,7 @@ export function FooterView({
               Tell us where the product is today, what you are trying to achieve
               and what is getting in the way.
             </p>
-            <Link className="foot__btn" href="/contact" data-magnetic>
+            <Link prefetch={false} className="foot__btn" href="/contact" data-magnetic>
               <span className="foot__btn-fill" aria-hidden="true" />
               <Roll>Get in touch</Roll>
             </Link>
@@ -139,24 +139,23 @@ export function FooterView({
               <span>HALCER</span>
             </a>
             <p className="foot__blurb">
-              Discover HALCER, a leading studio specializing in AI optimization
-              and systems architecture. Enhance your computational
-              infrastructure with our tailored strategies.
+              Halcer is an AI and GenAI engineering partner. We design, build
+              and run the software, cloud, data and security systems behind
+              enterprise AI.
             </p>
             <p className="foot__visit">Visit us on:</p>
             <div className="foot__socials">
-              {SOCIALS.filter(({ key }) => !socials || socials[key]).map(
+              {/* Only accounts with a real address get an icon: an empty link would just reload the page. */}
+              {SOCIALS.filter(({ key }) => (socials ?? SOCIAL_DEFAULTS)[key]).map(
                 ({ key, label, icon }) => {
-                  const href =
-                    (socials ? socials[key] : SOCIAL_DEFAULTS[key]) || "#";
+                  const href = (socials ?? SOCIAL_DEFAULTS)[key];
                   return (
                     <a
                       key={label}
                       className="foot__social"
                       href={href}
-                      {...(href !== "#"
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={label}
                       data-magnetic
                     >
@@ -177,7 +176,7 @@ export function FooterView({
                 <ul>
                   {links.map((link) => (
                     <li key={link}>
-                      <Link href={FOOTER_HREFS[link] ?? "#"}>
+                      <Link prefetch={false} href={FOOTER_HREFS[link] ?? "#"}>
                         <Roll>{link}</Roll>
                       </Link>
                     </li>

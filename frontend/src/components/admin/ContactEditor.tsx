@@ -39,7 +39,7 @@ export function ContactEditor({ initial }: { initial: ContactInput }) {
         toast(res.error, "error");
       } else {
         setDirty(false);
-        toast("Saved. The Contact us page is updated.");
+        toast("Saved. It appears on the website after the next deploy.");
       }
     });
   };

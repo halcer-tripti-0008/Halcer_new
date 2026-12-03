@@ -131,7 +131,7 @@ export function ItemEditor({ collection, mode, slug: initialSlug = "", item, dom
         top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         setDirty(false);
-        if (mode === "edit") toast(visible ? "Saved. The website is updated." : "Saved.");
+        if (mode === "edit") toast(visible ? "Saved. It appears on the website after the next deploy." : "Saved.");
       }
     });
   };
@@ -171,7 +171,7 @@ To take it off the website but keep it, switch “${c.visibleLabels[0]}” off i
         </span>
         <span className="adm-savebar__actions">
           <span className="adm-kbd" aria-hidden="true">Ctrl S</span>
-          <Link href={`/admin/${c.key}`} className="adm-btn adm-btn--ghost">
+          <Link prefetch={false} href={`/admin/${c.key}`} className="adm-btn adm-btn--ghost">
             {dirty ? "Discard" : "Close"}
           </Link>
           <button className="adm-btn adm-btn--primary" disabled={pending}>

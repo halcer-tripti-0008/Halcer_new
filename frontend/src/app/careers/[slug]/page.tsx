@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandMark } from "@/components/BrandMark";
@@ -18,8 +19,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const role = (await getJob((await params).slug))?.role;
-  return role ? { title: `${role.title} — Careers at Halcer`, description: role.text } : {};
+  const { slug } = await params;
+  const role = (await getJob(slug))?.role;
+  return role ? withSeo(`/careers/${slug}`, { title: `${role.title} — Careers at Halcer`, description: role.text }) : {};
 }
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,7 +45,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
           <div className="jb-grid">
             <article className="jb-main">
               <nav className="jb-crumb reveal" aria-label="Breadcrumb" style={cssVars({ "--d": 0 })}>
-                <Link href="/careers">Careers</Link>
+                <Link prefetch={false} href="/careers">Careers</Link>
                 <span aria-hidden="true">/</span>
                 <span>{practice}</span>
               </nav>

@@ -50,7 +50,7 @@ export function NavLinks({ active }: { active: (typeof NAV_LINKS)[number] | null
           .filter(Boolean)
           .join(" ");
         return (
-          <Link
+          <Link prefetch={false}
             key={label}
             href={NAV_HREFS[label]}
             ref={(el) => {

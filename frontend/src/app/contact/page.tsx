@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeo } from "@/lib/seo";
 import { ContactForm } from "@/components/ContactForm";
 import { Cursor } from "@/components/Cursor";
 import { Footer } from "@/components/Footer";
@@ -9,10 +10,10 @@ import { getContactInfo } from "@/lib/content";
 import { cssVars } from "@/lib/css";
 import "./contact.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/contact", {
   title: "Contact us — Halcer",
   description: "Talk to Halcer about your AI and GenAI programme.",
-};
+});
 
 const Icon = ({ children }: { children: React.ReactNode }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,11 +1,11 @@
-const TO = process.env.CONTACT_TO || "recruitment@halcer.com";
+const TO = process.env.CONTACT_TO || "hello@halcer.com";
 const FROM = process.env.CONTACT_FROM || "Halcer Website <onboarding@resend.dev>";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-/** Contact form: emails the enquiry to hello@halcer.com through Resend. */
+/** Contact form: emails the enquiry to CONTACT_TO (default hello@halcer.com) through Resend. */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {

@@ -17,7 +17,7 @@ export interface ArticleCardProps {
 /** Insights article card: rounded image, topic, title with arrow, summary and a date line. Links to the article. */
 export function ArticleCard({ slug, title, text, topic, kind, date, read, image, linkRef }: ArticleCardProps) {
   return (
-    <Link href={`/insights/${slug}`} className="in-card__link" ref={linkRef}>
+    <Link prefetch={false} href={`/insights/${slug}`} className="in-card__link" ref={linkRef}>
       <span className="in-card__img">
         <span style={{ backgroundImage: `url(${image})` }} />
       </span>
