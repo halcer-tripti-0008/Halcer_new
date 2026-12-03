@@ -12,7 +12,10 @@ import { requireAdmin } from "@/lib/admin/session";
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
 
-  const lists = await Promise.all(COLLECTIONS.map((c) => adminApi<AdminItem[]>("GET", `/${c.key}`)));
+  const [lists, newEnquiries] = await Promise.all([
+    Promise.all(COLLECTIONS.map((c) => adminApi<AdminItem[]>("GET", `/${c.key}`))),
+    adminApi<unknown[]>("GET", "/enquiries?status=new"),
+  ]);
   const online = lists.every((l) => l.ok);
   const nav: NavItem[] = [
     { href: "/admin", label: "Dashboard", icon: "dashboard" },
@@ -20,6 +23,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       const l = lists[i];
       return { href: `/admin/${c.key}`, label: c.label, icon: c.icon, count: l.ok ? l.data.length : undefined };
     }),
+    { href: "/admin/enquiries", label: "Enquiries", icon: "inbox", count: newEnquiries.ok ? newEnquiries.data.length : undefined },
     { href: "/admin/contact", label: "Contact details", icon: "contact" },
   ];
 

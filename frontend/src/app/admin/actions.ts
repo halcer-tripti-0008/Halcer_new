@@ -171,3 +171,25 @@ export async function saveContact(data: ContactInput): Promise<ActionResult> {
   changed();
   return { ok: true };
 }
+
+/* ---------- contact form enquiries ---------- */
+
+const ENQUIRY_ID = /^[a-f0-9]{24}$/;
+
+export async function setEnquiryStatus(id: string, status: "new" | "handled"): Promise<ActionResult> {
+  await requireAdmin();
+  if (!ENQUIRY_ID.test(id) || (status !== "new" && status !== "handled")) return { ok: false, error: "Invalid request." };
+  const res = await adminApi("PUT", `/enquiries/${id}/status`, { status });
+  if (!res.ok) return { ok: false, error: res.error };
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteEnquiry(id: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (!ENQUIRY_ID.test(id)) return { ok: false, error: "Invalid request." };
+  const res = await adminApi("DELETE", `/enquiries/${id}`);
+  if (!res.ok) return { ok: false, error: res.error };
+  refresh();
+  return { ok: true };
+}

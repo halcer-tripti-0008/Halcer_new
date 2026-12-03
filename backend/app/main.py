@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import admin, content, health, media, roles, site
+from app.api.routes import admin, content, enquiries, health, media, roles, site
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
 from app.db.mongo import ensure_indexes, mongo
@@ -59,7 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
 
     prefix = settings.api_prefix
-    for module in (health, roles, content, media, admin, site):
+    for module in (health, roles, content, media, admin, site, enquiries):
         app.include_router(module.router, prefix=prefix)
 
     return app

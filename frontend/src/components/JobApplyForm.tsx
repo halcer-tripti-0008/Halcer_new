@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
-import { EXPERIENCE_OPTIONS } from "@/data/careers";
+import { CAREERS_EMAIL, EXPERIENCE_OPTIONS } from "@/data/careers";
 
 const MAX_FILE = 4 * 1024 * 1024;
 const OK_EXT = ["pdf", "doc", "docx"];
@@ -12,6 +12,8 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // The site couldn't send the application (e.g. email isn't set up): offer to email it directly instead.
+  const [offerEmail, setOfferEmail] = useState(false);
   const [sent, setSent] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   // Set synchronously, so a double or triple click can never send the application twice.
@@ -41,10 +43,12 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
     data.set("resume", file);
     setBusy(true);
     setError("");
+    setOfferEmail(false);
     try {
       const res = await fetch("/api/apply", { method: "POST", body: data });
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));
+        setOfferEmail(res.status >= 500);
         throw new Error(j.error || "Something went wrong.");
       }
       setSent(true);
@@ -160,7 +164,14 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
 
       {error && (
         <p className="jb-error" role="alert">
-          {error}
+          {offerEmail ? (
+            <>
+              We couldn&apos;t send your application from the website. Please email it, with your résumé attached, to{" "}
+              <a href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${roleTitle}`)}`}>{CAREERS_EMAIL}</a>.
+            </>
+          ) : (
+            error
+          )}
         </p>
       )}
       <button type="submit" className="jb-submit" disabled={busy}>

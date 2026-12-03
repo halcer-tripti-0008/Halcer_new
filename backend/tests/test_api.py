@@ -264,3 +264,37 @@ def test_case_study_picture_and_frame_colour(client, admin_headers):
     for bad in ({"bg": "red"}, {"image": "javascript:alert(1)"}, {"image": "//evil.example/x.jpg"}):
         r = client.put("/api/admin/case-studies/new-project", json={**base, **bad}, headers=admin_headers)
         assert r.status_code == 400, bad
+
+
+# ---------- contact form enquiries ----------
+
+
+def test_enquiry_lifecycle(client, admin_headers):
+    h = admin_headers
+    body = {"name": " Asha Verma ", "email": "asha@example.com", "interest": "AI & GenAI", "phone": "+91 90000 00000",
+            "message": "We'd like to talk about an LLM project.", "emailed": True}
+    r = client.post("/api/admin/enquiries", json=body, headers=h)
+    assert r.status_code == 200, r.text
+    eid = r.json()["id"]
+
+    listed = client.get("/api/admin/enquiries", headers=h).json()
+    assert listed[0]["id"] == eid and listed[0]["name"] == "Asha Verma" and listed[0]["status"] == "new"
+    assert listed[0]["created_at"] and listed[0]["emailed"] is True
+
+    assert client.put(f"/api/admin/enquiries/{eid}/status", json={"status": "handled"}, headers=h).status_code == 200
+    assert client.get(f"/api/admin/enquiries/{eid}", headers=h).json()["status"] == "handled"
+    assert client.get("/api/admin/enquiries", params={"status": "new"}, headers=h).json() == []
+
+    assert client.delete(f"/api/admin/enquiries/{eid}", headers=h).status_code == 200
+    assert client.get(f"/api/admin/enquiries/{eid}", headers=h).status_code == 404
+    assert client.delete("/api/admin/enquiries/not-an-id", headers=h).status_code == 404
+
+
+def test_enquiries_need_admin_key_and_valid_input(client, admin_headers):
+    ok = {"name": "A", "email": "a@example.com"}
+    assert client.post("/api/admin/enquiries", json=ok).status_code == 401  # no public posting
+    assert client.get("/api/admin/enquiries").status_code == 401
+    assert client.post("/api/admin/enquiries", json={"name": "A", "email": "not-an-email"}, headers=admin_headers).status_code == 400
+    assert client.post("/api/admin/enquiries", json={"email": "a@example.com"}, headers=admin_headers).status_code == 400
+    assert client.post("/api/admin/enquiries", json={**ok, "message": "x" * 5001}, headers=admin_headers).status_code == 400
+    assert client.put("/api/admin/enquiries/abc/status", json={"status": "archived"}, headers=admin_headers).status_code == 400

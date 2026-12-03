@@ -2,7 +2,7 @@
 
 import logging
 
-from pymongo import ASCENDING, MongoClient
+from pymongo import ASCENDING, DESCENDING, MongoClient
 from pymongo.database import Database
 from pymongo.errors import PyMongoError
 
@@ -18,6 +18,7 @@ ARTICLES = "articles"
 CASE_STUDIES = "case_studies"  # "Our Case Studies" projects
 SITE_SETTINGS = "site_settings"  # one document per setting group, keyed by `key` (e.g. "contact")
 MEDIA_BUCKET = "media"  # uploaded images (GridFS: media.files + media.chunks)
+ENQUIRIES = "enquiries"  # messages sent through the Contact us form
 
 
 class Mongo:
@@ -71,5 +72,7 @@ def ensure_indexes(db: Database) -> None:
             db[name].create_index([("is_published", ASCENDING), ("order", ASCENDING)])
         db[ARTICLES].create_index([("topic", ASCENDING)])
         db[SITE_SETTINGS].create_index([("key", ASCENDING)], unique=True)
+        db[ENQUIRIES].create_index([("created_at", DESCENDING)])
+        db[ENQUIRIES].create_index([("status", ASCENDING), ("created_at", DESCENDING)])
     except PyMongoError as exc:  # pragma: no cover - depends on a live server
         logger.error("Could not create MongoDB indexes: %s", exc)
