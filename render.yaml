@@ -18,7 +18,7 @@ services:
       - key: MONGODB_DB
         value: halcer
       - key: CORS_ORIGINS
-        value: https://halcer-new.tripti-k-8d3.workers.dev
+        value: https://halcer.com,https://www.halcer.com,https://halcer-new.tripti-k-8d3.workers.dev
       - key: MONGODB_URI # MongoDB Atlas connection string (mongodb+srv://...)
         sync: false
       - key: ADMIN_API_KEY # same value as HALCER_ADMIN_KEY in Cloudflare, at least 16 characters

@@ -16,6 +16,21 @@ const SECURITY_HEADERS = [
   },
 ];
 
+/** The old halcer.com site's pages (from its sitemap) → their pages on this site. */
+const OLD_SITE_PAGES: [string, string][] = [
+  ["/index.html", "/"],
+  ["/about.html", "/about"],
+  ["/services.html", "/services"],
+  ["/insights.html", "/insights"],
+  ["/careers.html", "/careers"],
+  ["/contact.html", "/contact"],
+  ["/privacy.html", "/privacy"],
+  ["/terms.html", "/terms"],
+  ["/cookies.html", "/cookies"],
+  // the old site's articles (insight-logra.html, insight-genai-talent.html ...) have no direct match here
+  ["/insight-:slug.html", "/insights"],
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -32,6 +47,15 @@ const nextConfig: NextConfig = {
         destination: "https://:host/:path*",
         permanent: true,
       },
+      // www.halcer.com → halcer.com (one address for search engines and share links)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.halcer.com" }],
+        destination: "https://halcer.com/:path*",
+        permanent: true,
+      },
+      // Pages of the old halcer.com site (…/about.html etc.), so existing links and search results still land
+      ...OLD_SITE_PAGES.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
   async headers() {
