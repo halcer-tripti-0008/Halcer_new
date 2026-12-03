@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { NAV_HREFS, NAV_LINKS } from "@/data/footer";
 import { useNavShade } from "@/hooks/useNavShade";
 import { cssVars } from "@/lib/css";
+import { setScrollPaused } from "@/lib/smoothScroll";
 import { BrandMark } from "./BrandMark";
 import { Button } from "./Button";
 import { NavLinks } from "./NavLinks";
@@ -18,6 +19,12 @@ export function SiteHeader({ active }: { active: (typeof NAV_LINKS)[number] | nu
 
   // Phone/tablet menu: the desktop nav pill is hidden below 900px, so the menu button opens this panel.
   const [menuOpen, setMenuOpen] = useState(false);
+  // The page behind the open menu stays still (wheel, trackpad and touch).
+  useEffect(() => {
+    if (!menuOpen) return;
+    setScrollPaused(true);
+    return () => setScrollPaused(false);
+  }, [menuOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);

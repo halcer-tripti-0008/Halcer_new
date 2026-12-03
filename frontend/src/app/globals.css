@@ -3486,3 +3486,9 @@ button {
     font-size: 16px !important;
   }
 }
+
+/* Page scrolling paused (mobile menu open): see setScrollPaused in lib/smoothScroll.ts */
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overflow: hidden;
+}
