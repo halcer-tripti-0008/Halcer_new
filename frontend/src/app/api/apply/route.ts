@@ -1,4 +1,5 @@
 import { CAREERS_EMAIL, getRole } from "@/data/careers";
+import { clientIp, isResumeFile, isSameOrigin, rateLimit } from "@/lib/security";
 
 const TO = process.env.CAREERS_TO || CAREERS_EMAIL;
 const FROM = process.env.CONTACT_FROM || "Halcer Website <onboarding@resend.dev>";
@@ -15,6 +16,12 @@ const clean = (v: FormDataEntryValue | null, max: number) => (typeof v === "stri
 
 /** Job application form: emails the application (with the résumé attached) to the careers inbox via Resend. */
 export async function POST(request: Request) {
+  // Only this site's own pages may post here (blocks cross-site form posts and scripted spam).
+  if (!isSameOrigin(request)) return Response.json({ error: "Forbidden." }, { status: 403 });
+  if (!rateLimit(`apply:${clientIp(request)}`, 3, 10 * 60 * 1000)) {
+    return Response.json({ error: "Too many applications. Please try again in a few minutes." }, { status: 429 });
+  }
+
   let form: FormData;
   try {
     form = await request.formData();
@@ -44,8 +51,13 @@ export async function POST(request: Request) {
     const ext = resume.name.split(".").pop()?.toLowerCase() ?? "";
     if (!FILE_TYPES[ext]) return Response.json({ error: "Please upload your résumé as a PDF, DOC or DOCX file." }, { status: 400 });
     if (resume.size > MAX_FILE) return Response.json({ error: "Your résumé must be 4 MB or smaller." }, { status: 400 });
+    const bytes = new Uint8Array(await resume.arrayBuffer());
+    // The extension alone is not proof: a renamed program would otherwise be emailed to the recruiters.
+    if (!isResumeFile(bytes, ext)) {
+      return Response.json({ error: "That file doesn't look like a real PDF, DOC or DOCX. Please export it again." }, { status: 400 });
+    }
     const safeName = `${first}-${last}-resume.${ext}`.replace(/[^\w.-]+/g, "_");
-    attachment = { filename: safeName, content: Buffer.from(await resume.arrayBuffer()).toString("base64") };
+    attachment = { filename: safeName, content: Buffer.from(bytes).toString("base64") };
   } else {
     return Response.json({ error: "Please attach your résumé." }, { status: 400 });
   }

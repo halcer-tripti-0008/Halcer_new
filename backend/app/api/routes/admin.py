@@ -14,7 +14,7 @@ from app.schemas.article import ArticleIn
 from app.schemas.case_study import CaseStudyIn
 from app.schemas.client import ClientIn
 from app.schemas.common import ErrorResponse, OkResponse
-from app.schemas.content import SLUG_PATTERN
+from app.schemas.content import SLUG_PATTERN, SlugPath
 from app.schemas.domain import DomainIn
 from app.schemas.role import RoleIn
 
@@ -50,14 +50,14 @@ def _content_admin(path: str, label: str, repo_cls: type[ContentRepository], sch
         return [{**doc, "_id": str(doc["_id"])} for doc in r.list_all()]
 
     @router.get(f"/{path}/{{slug}}", summary=f"Get one of the {label} (including hidden)", tags=[tag])
-    def get_one(slug: str, r: Repo) -> dict:
+    def get_one(slug: SlugPath, r: Repo) -> dict:
         doc = r.get(slug)
         if not doc:
             raise NotFoundError("Not found.")
         return {**doc, "_id": str(doc["_id"])}
 
     @router.put(f"/{path}/{{slug}}/visible", response_model=OkResponse, summary=f"Show or hide one of the {label}", tags=[tag])
-    def set_visible(slug: str, body: Visibility, r: Repo) -> OkResponse:
+    def set_visible(slug: SlugPath, body: Visibility, r: Repo) -> OkResponse:
         if not r.set_visible(slug, body.visible):
             raise NotFoundError("Not found.")
         return OkResponse()
@@ -69,7 +69,7 @@ def _content_admin(path: str, label: str, repo_cls: type[ContentRepository], sch
 
     @router.put(f"/{path}/{{slug}}", response_model=OkResponse, summary=f"Create or update one of the {label}", tags=[tag])
     def upsert(
-        slug: Annotated[str, Path(pattern=SLUG_PATTERN, max_length=120)],
+        slug: SlugPath,
         body: Annotated[dict, Depends(json_body)],
         r: Repo,
     ) -> OkResponse:
@@ -79,7 +79,7 @@ def _content_admin(path: str, label: str, repo_cls: type[ContentRepository], sch
         return OkResponse()
 
     @router.delete(f"/{path}/{{slug}}", response_model=OkResponse, summary=f"Hide (or permanently delete) one of the {label}", tags=[tag])
-    def remove(slug: str, r: Repo, permanent: bool = Query(default=False, description="Delete instead of hiding")) -> OkResponse:
+    def remove(slug: SlugPath, r: Repo, permanent: bool = Query(default=False, description="Delete instead of hiding")) -> OkResponse:
         found = r.delete(slug) if permanent else r.hide(slug)
         if not found:
             raise NotFoundError("Not found.")

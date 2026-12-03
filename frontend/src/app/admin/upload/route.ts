@@ -5,10 +5,13 @@
  */
 import { adminUpload } from "@/lib/admin/backend";
 import { isSignedIn } from "@/lib/admin/session";
+import { isSameOrigin } from "@/lib/security";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
 export async function POST(request: Request) {
+  // The session cookie is SameSite=Strict; this also refuses uploads posted from any other site.
+  if (!isSameOrigin(request)) return Response.json({ error: "Forbidden." }, { status: 403 });
   if (!(await isSignedIn())) return Response.json({ error: "Your session has ended. Sign in again." }, { status: 401 });
 
   let file: FormDataEntryValue | null;

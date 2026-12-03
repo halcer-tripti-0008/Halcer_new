@@ -105,6 +105,7 @@ export async function saveItem(
 
 export async function setVisible(collectionKey: string, slug: string, visible: boolean): Promise<ActionResult> {
   const c = await collectionOrThrow(collectionKey);
+  if (!SLUG_RE.test(slug)) return { ok: false, error: "Invalid item." };
   const res = await adminApi("PUT", `/${c.key}/${slug}/visible`, { visible });
   if (!res.ok) return { ok: false, error: res.error };
   changed();
@@ -113,6 +114,8 @@ export async function setVisible(collectionKey: string, slug: string, visible: b
 
 export async function deleteItem(collectionKey: string, slug: string): Promise<ActionResult> {
   const c = await collectionOrThrow(collectionKey);
+  // A name like "../roles/x" or "x?y" would otherwise reach a different backend URL.
+  if (!SLUG_RE.test(slug)) return { ok: false, error: "Invalid item." };
   const res = await adminApi("DELETE", `/${c.key}/${slug}?permanent=true`);
   if (!res.ok) return { ok: false, error: res.error };
   changed();

@@ -14,6 +14,8 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  // Set synchronously, so a double or triple click can never send the application twice.
+  const sending = useRef(false);
 
   const pick = (f: File | undefined) => {
     if (!f) return;
@@ -32,8 +34,9 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
     if (!file) return setError("Please attach your résumé.");
+    sending.current = true;
     const data = new FormData(e.currentTarget);
     data.set("resume", file);
     setBusy(true);
@@ -48,6 +51,7 @@ export function JobApplyForm({ role, roleTitle }: { role: string; roleTitle: str
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };

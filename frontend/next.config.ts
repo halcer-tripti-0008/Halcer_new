@@ -19,6 +19,21 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // workers.dev serves plain http:// too and its zone settings can't be changed, so redirect here. Cloudflare
+  // sets X-Forwarded-Proto to the scheme the visitor used. On a custom domain, also turn on "Always Use HTTPS".
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+          { type: "host", value: "(?<host>.+)" },
+        ],
+        destination: "https://:host/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

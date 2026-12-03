@@ -62,7 +62,8 @@ async def json_body(request: Request) -> dict[str, Any]:
     """Parse a JSON object body. Done in a dependency so the route itself can be a plain (threadpool) function."""
     try:
         body = await request.json()
-    except (json.JSONDecodeError, UnicodeDecodeError):
+    except (json.JSONDecodeError, UnicodeDecodeError, ValueError, RecursionError):
+        # RecursionError: deeply nested JSON (e.g. 100,000 "[") would otherwise crash the request with a 500.
         raise AppError("Invalid request.")
     if not isinstance(body, dict):
         raise AppError("Invalid request.")

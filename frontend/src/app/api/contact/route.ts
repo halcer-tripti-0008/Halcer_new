@@ -1,3 +1,5 @@
+import { clientIp, isJsonRequest, isPlainObject, isSameOrigin, rateLimit } from "@/lib/security";
+
 const TO = process.env.CONTACT_TO || "hello@halcer.com";
 const FROM = process.env.CONTACT_FROM || "Halcer Website <onboarding@resend.dev>";
 
@@ -7,9 +9,18 @@ const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().sli
 
 /** Contact form: emails the enquiry to CONTACT_TO (default hello@halcer.com) through Resend. */
 export async function POST(request: Request) {
+  // Only this site's own pages may post here (blocks cross-site form posts and scripted spam).
+  if (!isSameOrigin(request)) return Response.json({ error: "Forbidden." }, { status: 403 });
+  if (!isJsonRequest(request)) return Response.json({ error: "Invalid request." }, { status: 415 });
+  if (!rateLimit(`contact:${clientIp(request)}`, 5, 10 * 60 * 1000)) {
+    return Response.json({ error: "Too many messages. Please try again in a few minutes." }, { status: 429 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (!isPlainObject(parsed)) throw new Error("not an object");
+    body = parsed;
   } catch {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }

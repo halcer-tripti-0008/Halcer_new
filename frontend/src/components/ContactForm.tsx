@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { COUNTRY_CODES, INTERESTS } from "@/data/contact";
 
 /** Message form: posts to /api/contact, which emails the enquiry to hello@halcer.com. */
@@ -8,10 +8,13 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  // Set synchronously, so a double or triple click can never send the message twice (state updates too late).
+  const sending = useRef(false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     data.phone = `${data.dial ?? ""} ${data.phone ?? ""}`.trim();
@@ -32,6 +35,7 @@ export function ContactForm() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };

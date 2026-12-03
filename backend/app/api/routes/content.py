@@ -8,6 +8,7 @@ from app.schemas.article import ArticleOut, ArticleSummary
 from app.schemas.case_study import CaseStudyOut, CaseStudySummary
 from app.schemas.client import ClientOut
 from app.schemas.common import ErrorResponse
+from app.schemas.content import SlugPath
 from app.schemas.domain import DomainOut, Practice
 
 router = APIRouter()
@@ -35,7 +36,7 @@ def list_articles(articles: ArticlesDep, topic: str | None = Query(default=None,
 
 
 @router.get("/articles/{slug}", response_model=ArticleOut, tags=["articles"], summary="One article", responses=NOT_FOUND)
-def get_article(slug: str, articles: ArticlesDep) -> dict:
+def get_article(slug: SlugPath, articles: ArticlesDep) -> dict:
     doc = articles.get_visible(slug)
     if not doc:
         raise NotFoundError("Article not found.")
@@ -50,7 +51,7 @@ def list_case_studies(case_studies: CaseStudiesDep) -> list[dict]:
 @router.get(
     "/case-studies/{slug}", response_model=CaseStudyOut, tags=["case studies"], summary="One case study", responses=NOT_FOUND
 )
-def get_case_study(slug: str, case_studies: CaseStudiesDep) -> dict:
+def get_case_study(slug: SlugPath, case_studies: CaseStudiesDep) -> dict:
     doc = case_studies.get_visible(slug)
     if not doc:
         raise NotFoundError("Case study not found.")
