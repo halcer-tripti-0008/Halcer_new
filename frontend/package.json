@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
+    "build": "node scripts/wake-backend.mjs && opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
     "build:next": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

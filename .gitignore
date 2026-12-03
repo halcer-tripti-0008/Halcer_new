@@ -15,3 +15,6 @@ Thumbs.db
 # Root build (Cloudflare) installs nothing here, but keep it clean
 node_modules/
 .wrangler/
+
+# Local deploy secrets (admin key, MongoDB Atlas address): never commit
+deploy-secrets.local.txt

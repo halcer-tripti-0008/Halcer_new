@@ -140,3 +140,20 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
 ```
 
 Use a managed MongoDB such as Atlas. Set `ENVIRONMENT=production`, `CORS_ORIGINS` to the live site URL, and a long random `ADMIN_API_KEY`. Then set `HALCER_API_URL` in Cloudflare to the API's URL.
+
+## Hosting (Render + MongoDB Atlas)
+
+- **Database:** MongoDB Atlas free cluster. Allow access from anywhere (0.0.0.0/0), because Render's free plan has
+  no fixed IP. Copy the `mongodb+srv://` address.
+- **API:** Render → New → Blueprint → this repo. `render.yaml` (repo root) creates the `halcer-api` web service from
+  `backend/Dockerfile`; set `MONGODB_URI` and `ADMIN_API_KEY` when asked. Health check: `/api/health`.
+  The container listens on Render's `PORT`.
+- **Website (Cloudflare Worker `halcer-new`):** pages are pre-rendered when Cloudflare builds the site, so the backend
+  address is needed in two places:
+  - Settings → Build → Variables and secrets: `HALCER_API_URL` = the Render URL (build time: content for the pages).
+  - Settings → Variables and Secrets: `HALCER_API_URL` (text) and `HALCER_ADMIN_KEY` (secret, same value as
+    `ADMIN_API_KEY`) for the admin panel and uploaded images.
+  `npm run build` runs `scripts/wake-backend.mjs` first, which wakes a sleeping free Render service so the build
+  gets the database content instead of falling back to the built-in copy.
+- **After editing content in the admin panel,** redeploy the website (Cloudflare → halcer-new → Deployments, or
+  push to main) to publish it: pages are served from the build's cache.

@@ -1,0 +1,25 @@
+# Render Blueprint for the Halcer backend (FastAPI + MongoDB Atlas).
+# Render → New → Blueprint → pick this GitHub repo. It creates the "halcer-api" web service from backend/Dockerfile
+# and asks for the two secret values below (marked sync: false). Free plan: sleeps after 15 idle minutes.
+services:
+  - type: web
+    name: halcer-api
+    runtime: docker
+    plan: free
+    region: singapore # closest Render region to India
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGODB_DB
+        value: halcer
+      - key: CORS_ORIGINS
+        value: https://halcer-new.tripti-k-8d3.workers.dev
+      - key: MONGODB_URI # MongoDB Atlas connection string (mongodb+srv://...)
+        sync: false
+      - key: ADMIN_API_KEY # same value as HALCER_ADMIN_KEY in Cloudflare, at least 16 characters
+        sync: false
