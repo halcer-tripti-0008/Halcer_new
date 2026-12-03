@@ -28,7 +28,8 @@ export function Clients({ clients }: { clients: Client[] }) {
       <ul className="clients__grid">
         {clients.map((client, n) => (
           <li key={client.file} style={cssVars({ "--n": n })}>
-            <a href={client.url} target="_blank" rel="noopener noreferrer" aria-label={`${client.name} website`}>
+            {/* Same tab, so the browser's back button returns to this page (a new tab has no history to go back to). */}
+            <a href={client.url} rel="noopener noreferrer" aria-label={`${client.name} website`}>
               <span
                 className={`clients__logo${ORIGINAL_COLOUR.has(client.file) ? " clients__logo--colour" : ""}`}
                 role="img"
