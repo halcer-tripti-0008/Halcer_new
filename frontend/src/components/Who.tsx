@@ -40,7 +40,7 @@ export function Who() {
           </h2>
 
           <p className="who__tagline">
-            AI consulting <span aria-hidden="true">|</span> Software engineering <span aria-hidden="true">|</span> Training
+            AI consulting <span aria-hidden="true">|</span> Software engineering
           </p>
 
           <div className="who__text">

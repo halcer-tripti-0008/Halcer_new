@@ -96,7 +96,10 @@ export function ServiceStack() {
                 </Link>
               </div>
             </div>
-            <div className="sx__img">
+            <div
+              className={`sx__img${s.contain ? " sx__img--fit" : ""}`}
+              style={s.contain ? ({ "--sx-bg": `url(${s.image})` } as React.CSSProperties) : undefined}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={s.image} alt="" style={s.focus ? { objectPosition: s.focus } : undefined} />
             </div>

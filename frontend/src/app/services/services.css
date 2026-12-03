@@ -201,8 +201,8 @@
 .sx__card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  min-height: clamp(250px, 21vw, 360px);
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  min-height: clamp(280px, 29vw, 480px);
   overflow: hidden;
   border: 1px solid transparent;
   border-radius: 12px;
@@ -255,6 +255,17 @@
   height: 100%;
   object-fit: cover;
   transition: transform 1.2s var(--ease-out);
+}
+/* Whole picture visible: sits uncropped over a blurred copy of itself that fills the rest of the frame */
+.sx__img--fit::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background: var(--sx-bg) center / cover;
+  filter: blur(26px) saturate(1.1);
+}
+.sx__img--fit img {
+  object-fit: contain;
 }
 .sx__card:hover .sx__img img {
   transform: scale(1.06);

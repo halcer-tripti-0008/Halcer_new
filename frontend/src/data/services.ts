@@ -19,6 +19,8 @@ export interface Service {
   image: string;
   /** CSS object-position for the picture (optional). */
   focus?: string;
+  /** Show the whole picture (not cropped) on a blurred copy of itself. For tall or square pictures. */
+  contain?: boolean;
   tone: ServiceTone;
 }
 
@@ -40,6 +42,7 @@ export const SERVICES: Service[] = [
     text: "Product engineering, software architecture, quality engineering, DevOps, and SRE for systems that have to run under load.",
     bullets: ["Product engineering", "Architecture", "Quality", "DevOps & SRE"],
     image: `${IMG}/services-software.jpg`,
+    contain: true,
     focus: "50% 40%",
     tone: "grey",
   },
