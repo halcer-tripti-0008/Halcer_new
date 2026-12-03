@@ -65,3 +65,33 @@ export function useStackingPanels(sectionRef: RefObject<HTMLElement | null>) {
     };
   }, [sectionRef]);
 }
+
+/**
+ * Keeps every Industries panel the same height: the tallest panel's natural height (at least --ind-h). Cards may
+ * grow on short windows so their text and Explore button fit; equal heights stop a taller card peeking out below
+ * the shorter one stacked over it. Re-measured on resize and once the fonts have loaded.
+ */
+export function useEqualPanelHeights(sectionRef: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const cards = [...section.querySelectorAll<HTMLElement>(".ind__card")];
+      section.style.setProperty("--ind-fit", "0px"); // let each card take its natural height
+      const tallest = Math.max(0, ...cards.map((c) => c.offsetHeight));
+      section.style.setProperty("--ind-fit", `${tallest}px`);
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    document.fonts?.ready.then(queue);
+    addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("resize", queue);
+    };
+  }, [sectionRef]);
+}

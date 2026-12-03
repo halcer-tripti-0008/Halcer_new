@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { INDUSTRIES } from "@/data/industries";
 import { useInView } from "@/hooks/useInView";
-import { useStackingPanels } from "@/hooks/useStackingPanels";
+import { useEqualPanelHeights, useStackingPanels } from "@/hooks/useStackingPanels";
 import { cssVars } from "@/lib/css";
 
 /** Six panels that pin and stack while scrolling (CSS sticky; the hook adds the receding-stack effect). */
@@ -11,6 +11,7 @@ export function Industries() {
   const [inViewRef, inView] = useInView<HTMLElement>();
   const sectionRef = useRef<HTMLElement | null>(null);
   useStackingPanels(sectionRef);
+  useEqualPanelHeights(sectionRef);
 
   return (
     <section

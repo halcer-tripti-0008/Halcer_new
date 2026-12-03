@@ -1110,6 +1110,30 @@ a:focus-visible .roll > span {
   }
 }
 
+/* Small phones (iPhone SE, compact Androids): tighter buttons so both labels fit in full */
+@media (max-width: 400px) {
+  .actions .btn {
+    gap: 0.35em;
+    padding: 0 0.6em 0 0.35em;
+  }
+
+  .actions .btn__icon {
+    width: 28px;
+  }
+}
+
+/* 370px and narrower: no room for the round icons, the labels come first */
+@media (max-width: 370px) {
+  .actions .btn {
+    justify-content: center;
+    padding: 0 0.7em;
+  }
+
+  .actions .btn__icon {
+    display: none;
+  }
+}
+
 @media (max-height: 640px) and (min-width: 901px) {
   .lede {
     margin-top: 18px;
@@ -3002,7 +3026,9 @@ a:focus-visible .roll > span {
   --bg: #0c0f12;
   position: sticky;
   top: calc(var(--ind-top) + var(--i) * 16px);
-  height: var(--ind-h);
+  /* A minimum, not a fixed height: on short windows a card grows to fit its text and the Explore button
+     instead of cutting them off, and all cards then match the tallest. The type also scales with the window height. */
+  min-height: max(var(--ind-h), var(--ind-fit, 0px)); /* --ind-fit: tallest card, set by useEqualPanelHeights */
   margin-bottom: clamp(12px, 2.5vh, 28px);
   display: grid;
   grid-template-columns: 1fr 46%;
@@ -3042,8 +3068,8 @@ a:focus-visible .roll > span {
 .ind__name {
   display: flex;
   flex-direction: column;
-  margin: clamp(12px, 2vh, 24px) 0 0;
-  font-size: clamp(30px, 3.8vw, 58px);
+  margin: clamp(10px, 2vh, 24px) 0 0;
+  font-size: clamp(28px, min(3.8vw, 6.2vh), 58px);
   line-height: 1.02;
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -3052,10 +3078,10 @@ a:focus-visible .roll > span {
 .ind__desc {
   max-width: 28em;
   /* Bottom margin keeps a clear gap above the Explore button even when the text fills the card. */
-  margin: clamp(12px, 2vh, 22px) 0 clamp(18px, 2.4vh, 26px);
+  margin: clamp(10px, 2vh, 22px) 0 clamp(20px, 3vh, 30px);
   color: #b4bac1;
-  font-size: clamp(14px, 1.15vw, 18px);
-  line-height: 1.55;
+  font-size: clamp(14px, min(1.15vw, 2.3vh), 18px);
+  line-height: 1.5;
 }
 
 .ind__muted {
@@ -3447,4 +3473,16 @@ button {
   transition-property: color, background-color, border-color, opacity, box-shadow;
   transition-duration: 0.4s;
   transition-timing-function: var(--ease-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Touch devices: iOS Safari zooms the whole page when a field with text under 16px gets focus.
+   Form fields use 16px on touch screens (desktop keeps each form's own size).
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }

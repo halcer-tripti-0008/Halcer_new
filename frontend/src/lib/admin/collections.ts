@@ -249,7 +249,7 @@ export const COLLECTIONS: Collection[] = [
       { name: "title", label: "Job title", type: "text", required: true, wide: true, section: "Role card" },
       { name: "domain", label: "Domain", type: "select", options: "domains", required: true },
       { name: "practice", label: "Practice", type: "select", options: PRACTICE_OPTIONS, required: true },
-      { name: "location", label: "Location", type: "text", placeholder: "London / Hybrid" },
+      { name: "location", label: "Location", type: "text", placeholder: "Indore" },
       { name: "type", label: "Type", type: "text", placeholder: "Full-time" },
       { name: "tier", label: "Level", type: "text", placeholder: "Staff / Principal tier" },
       { name: "tag", label: "Tag", type: "text", placeholder: "AI & GenAI" },

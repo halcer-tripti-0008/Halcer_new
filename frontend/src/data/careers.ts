@@ -27,7 +27,7 @@ export const CAREERS_HERO = {
   ],
 };
 
-export const LOCATIONS = ["Remote", "Hybrid", "London", "San Francisco", "New York", "Berlin"];
+export const LOCATIONS = ["Indore"];
 
 export type DomainIcon = "monitor" | "layers" | "cloud" | "bolt" | "doc" | "shield" | "sliders" | "server";
 
@@ -83,7 +83,7 @@ export const ROLES: Role[] = [
     tag: "AI & GenAI",
     posted: "Posted 2d ago",
     text: "Architect high-throughput LLM pipelines, model fine-tuning runtimes, and agentic workflows for tier-1 financial and healthcare institutions.",
-    location: "London / Hybrid",
+    location: "Indore",
     type: "Full-time pod lead",
     tier: "Staff / Principal tier",
   },
@@ -95,7 +95,7 @@ export const ROLES: Role[] = [
     tag: "Software & Platforms",
     posted: "Posted 1d ago",
     text: "Build high-frequency distributed consensus engines and zero-loss event streaming fabrics with Go, Rust, and low-latency network layers.",
-    location: "San Francisco / Remote",
+    location: "Indore",
     type: "Full-time practice",
     tier: "Staff specialist tier",
   },
@@ -107,7 +107,7 @@ export const ROLES: Role[] = [
     tag: "Cloud & Security",
     posted: "Posted 3d ago",
     text: "Lead enterprise zero-trust posture hardening, automated container vulnerability remediation, and cryptography policy across multi-cloud footprints.",
-    location: "New York / Remote",
+    location: "Indore",
     type: "Full-time pod lead",
     tier: "Lead architect tier",
   },
@@ -119,7 +119,7 @@ export const ROLES: Role[] = [
     tag: "Digital Delivery",
     posted: "Posted 5d ago",
     text: "Bridge technical deep-dives and executive governance. Orchestrate elite delivery squads delivering critical enterprise modernization programs.",
-    location: "Berlin / London (Hybrid)",
+    location: "Indore",
     type: "Practice leadership",
     tier: "Director tier",
   },

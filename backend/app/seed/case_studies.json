@@ -211,7 +211,7 @@
     "tag": "Review standards",
     "summary": "Manual reviews drifted as volume grew. We standardised the criteria so every reviewer scores the same way.",
     "image": "/assets/images/projects/cases/quality-monitoring.jpg",
-    "bg": "#ffffff",
+    "bg": "#081d16",
     "overview": [
       "Manual quality reviews became inconsistent as evaluation volume increased.",
       "The goal was to standardize review criteria."

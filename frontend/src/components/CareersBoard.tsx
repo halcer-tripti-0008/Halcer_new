@@ -118,14 +118,21 @@ export function CareersBoard({ domains, roles: allRoles }: { domains: Domain[]; 
             </select>
           </label>
           <label className="cr-field">
-            <span>Location / model</span>
+            <span>Location</span>
             <select value={draft.location} onChange={(e) => setDraft({ ...draft, location: e.target.value })}>
-              <option value="any">Any location</option>
-              {LOCATIONS.map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
+              {/* With a single location (all roles are in Indore) it is the only choice and matches every role. */}
+              {LOCATIONS.length === 1 ? (
+                <option value="any">{LOCATIONS[0]}</option>
+              ) : (
+                <>
+                  <option value="any">Any location</option>
+                  {LOCATIONS.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </>
+              )}
             </select>
           </label>
           <button className="cr-btn" type="submit">
