@@ -8,7 +8,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Navigation",
     links: ["Homepage", "Case Studies", "Contact"],
   },
-  { title: "Company", links: ["About us", "Services", "Insights", "Career", "Articles"] },
+  { title: "Company", links: ["About us", "Services", "Insights", "Careers", "Articles"] },
   { title: "Legal", links: ["Terms of use", "Privacy policy", "Cookies"] },
 ];
 
@@ -19,7 +19,7 @@ export const FOOTER_HREFS: Record<string, string> = {
   "About us": "/about",
   Services: "/services",
   Insights: "/insights",
-  Career: "/careers",
+  Careers: "/careers",
   Articles: "/insights#recent", // the "Recent articles" section on the Insights page
   "Case Studies": "/case-studies",
   "Terms of use": "/terms",
